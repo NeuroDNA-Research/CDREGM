@@ -25,7 +25,7 @@
         <ul>
           <li>Apply the standardization formulas to convert raw country data into the [0,1] CDR variables</li>
           <li>Identify the data sources for each variable and understand their limitations (e.g., C excludes privately traded capital)</li>
-          <li>Interpret the CDR index = CDRs (sum) + CDRp (product) decomposition</li>
+          <li>Interpret the CDR index = CDRs (sum) + CDRp (product) + N (natural resources) decomposition</li>
         </ul>
       </div>
 
@@ -55,9 +55,10 @@
 
       <div class="equation-box">
         <div class="eq-label">CDR Index Decomposition</div>
-        <div class="eq">CDR index = CDRs + CDRp</div>
+        <div class="eq">CDR index = CDRs + CDRp + N</div>
         <div class="eq" style="margin-top:0.5rem;">CDRs (sum index) = 1.53&middot;C + 0.14&middot;D + 0.23&middot;R</div>
         <div class="eq">CDRp (product index) = &minus;1.21&middot;C&middot;D&middot;R</div>
+        <div class="eq">N (natural resources term) = 0.38&middot;N</div>
         <div class="eq-note">The negative CDRp term represents democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. Data: 79 countries, year 2014 baseline; re-estimated 1995&ndash;2016 with identical results (global time invariance).</div>
       </div>
 
@@ -99,13 +100,13 @@
           </div>
         </div>
         <div class="widget-output">
-          <div class="out-item"><div class="out-val" id="outCDRIndex">&mdash;</div><div class="out-lbl">CDR index (CDRs+CDRp)</div></div>
+          <div class="out-item"><div class="out-val" id="outCDRIndex">&mdash;</div><div class="out-lbl">CDR index (CDRs+CDRp+N)</div></div>
           <div class="out-item"><div class="out-val" id="outGHat">&mdash;</div><div class="out-lbl">Predicted ĝ (OLS)</div></div>
           <div class="out-item"><div class="out-val" id="outGDP">&mdash;</div><div class="out-lbl">Predicted GDPppp</div></div>
           <div class="out-item"><div class="out-val" id="outActual">&mdash;</div><div class="out-lbl">Actual GDPppp (if example loaded)</div></div>
         </div>
         <div class="chart-container"><canvas id="cdrBubbleChart"></canvas></div>
-        <div class="widget-note">GDPppp vs CDR index. The highlighted bubble is the country defined by the sliders and moves each time C, D, R or N changes; the dashed line is the model's predicted GDPppp across the CDR index at the current N. Gray bubbles are the published example countries at their actual GDPppp.</div>
+        <div class="widget-note">GDPppp vs CDR index. The highlighted bubble is the country defined by the sliders and moves each time C, D, R or N changes; the dashed line is the model's predicted GDPppp across the CDR index. Gray bubbles are the published example countries at their actual GDPppp.</div>
         <div class="widget-note">Uses the real published OLS equation from &sect;6: ĝ = 1.53C + 0.14D + 0.23R &minus; 1.21&middot;C&middot;D&middot;R + 0.38N, inverse-transformed with G<sub>max</sub>=$83,066 (Singapore) and G<sub>min</sub>=$1,112 as in Applied Exercise 2 (&sect;12).</div>
       </div>
 
@@ -130,6 +131,8 @@
 <script src="../assets/js/widgets.js"></script>
 <script src="../assets/js/data.js"></script>
 <script>
+// Published CDRs + CDRp value plus the natural-resources term.
+function cdrIndexOf(c) { return c.cdr + OLS.N * c.N; }
 function gdpClass(gdp) { return gdp >= 30000 ? "high" : gdp >= 12000 ? "mid" : "low"; }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -141,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tr.innerHTML = `<td>${c.flag} ${c.name}</td>
       <td class="${gdpClass(c.gdp)}" data-sort="${c.gdp}">${c.gdp.toLocaleString()}</td>
       <td>${c.C.toFixed(3)}</td><td>${c.D.toFixed(3)}</td><td>${c.R.toFixed(3)}</td>
-      <td class="${gdpClass(c.gdp)}">${c.cdr.toFixed(3)}</td><td>${c.N.toFixed(3)}</td>`;
+      <td class="${gdpClass(c.gdp)}">${cdrIndexOf(c).toFixed(3)}</td><td>${c.N.toFixed(3)}</td>`;
     tbody.appendChild(tr);
   });
   makeSortable(document.getElementById("countryTable"));
@@ -174,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
               type: "line",
-              label: "Model prediction (current N)",
+              label: "Model prediction",
               data: [],
               borderColor: "rgba(245,158,11,0.55)",
               borderDash: [6, 4],
@@ -184,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
               label: "Example countries (actual)",
-              data: CDR_COUNTRIES.map(c => ({ x: c.cdr, y: c.gdp, r: 7, label: `${c.flag} ${c.name}` })),
+              data: CDR_COUNTRIES.map(c => ({ x: cdrIndexOf(c), y: c.gdp, r: 7, label: `${c.flag} ${c.name}` })),
               backgroundColor: "rgba(148,163,184,0.45)",
               borderColor: "rgba(226,232,240,0.7)",
               borderWidth: 1
@@ -202,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           },
           scales: {
-            x: { type: "linear", suggestedMin: 0, suggestedMax: 1, title: { display: true, text: "CDR index (CDRs + CDRp)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
+            x: { type: "linear", suggestedMin: 0, suggestedMax: 1, title: { display: true, text: "CDR index (CDRs + CDRp + N)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
             y: { min: 0, suggestedMax: 100000, title: { display: true, text: "GDPppp ($)", color: "#94a3b8" }, ticks: { color: "#94a3b8", callback: (v) => "$" + (v / 1000) + "k" }, grid: { color: "rgba(148,163,184,0.08)" } }
           }
         }
@@ -210,37 +213,35 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) { console.error("CDR bubble chart failed to render:", e); }
   }
 
-  function updateBubbleChart(cdrIndex, N, label) {
+  function updateBubbleChart(cdrIndex, label) {
     if (!bubbleChart) return;
     const live = bubbleChart.data.datasets[0];
     live.data[0].x = cdrIndex;
-    live.data[0].y = inverseGDP(cdrIndex + OLS.N * N);
+    live.data[0].y = inverseGDP(cdrIndex);
     live.data[0].label = label;
-    bubbleChart.data.datasets[1].data = [0, Math.max(1, cdrIndex)].map(x => ({ x, y: inverseGDP(x + OLS.N * N) }));
+    bubbleChart.data.datasets[1].data = [0, Math.max(1, cdrIndex)].map(x => ({ x, y: inverseGDP(x) }));
     bubbleChart.update();
   }
 
   function recompute() {
     const C = parseFloat(sliders.C.value), D = parseFloat(sliders.D.value), R = parseFloat(sliders.R.value), N = parseFloat(sliders.N.value);
     Object.entries({ C, D, R, N }).forEach(([k, v]) => vals[k].textContent = v.toFixed(3));
-    const cdrIndex = (OLS.C * C + OLS.D * D + OLS.R * R) + (OLS.CDR * C * D * R);
+    // CDR index = CDRs + CDRp + N, which is the OLS ĝ itself.
+    const cdrIndex = (OLS.C * C + OLS.D * D + OLS.R * R) + (OLS.CDR * C * D * R) + (OLS.N * N);
     const gHat = olsGHat({ C, D, R, N });
     outIndex.textContent = cdrIndex.toFixed(3);
     outG.textContent = gHat.toFixed(3);
     outGDP.textContent = fmtUSD(inverseGDP(gHat));
-    const picked = select.value === "" ? null : CDR_COUNTRIES[parseInt(select.value, 10)];
-    updateBubbleChart(cdrIndex, N, picked ? `${picked.flag} ${picked.name} (predicted)` : "Slider country (predicted)");
+    updateBubbleChart(cdrIndex, picked ? `${picked.flag} ${picked.name} (predicted)` : "Slider country (predicted)");
   }
 
-  // Moving a slider by hand means the values no longer describe the loaded example country.
-  Object.values(sliders).forEach(s => s.addEventListener("input", () => {
-    if (select.value !== "") { select.value = ""; outActual.textContent = "—"; }
-    recompute();
-  }));
+  // The selected country stays named while its sliders are adjusted, until a different country is chosen.
+  let picked = null;
+  Object.values(sliders).forEach(s => s.addEventListener("input", recompute));
 
   select.addEventListener("change", () => {
-    if (select.value === "") { outActual.textContent = "—"; recompute(); return; }
-    const c = CDR_COUNTRIES[parseInt(select.value, 10)];
+    if (select.value === "") { picked = null; outActual.textContent = "—"; recompute(); return; }
+    const c = picked = CDR_COUNTRIES[parseInt(select.value, 10)];
     sliders.C.value = c.C; sliders.D.value = c.D; sliders.R.value = c.R; sliders.N.value = c.N;
     outActual.textContent = fmtUSD(c.gdp);
     recompute();
