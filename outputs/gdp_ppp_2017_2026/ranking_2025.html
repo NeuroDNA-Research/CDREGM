@@ -1,0 +1,2942 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) — ボット・ヘッドレスブラウザには読み込ませない -->
+    <script>
+    (function() {
+      var ua = navigator.userAgent || '';
+      var w = screen.width | 0, h = screen.height | 0;
+      // スコア制の複合判定（4点以上でgtagを読み込まない）。
+      // 単独で確定的なシグナルを4点、補助シグナルを2点とする。
+      // 2026-07に 1280x1280（正方形）を塞いだところ、2026-08には同じボット群が
+      // 1280x1200 に変えて回避してきた（GA4実測: 1,349ユーザー・平均滞在0.08秒・
+      // 発信元は珠海/佛山/中山/深圳/広州＝珠江デルタの住宅IPプロキシ）。
+      // 解像度を1つずつ列挙しても追随されるため、個別値ではなく
+      // 「実機に存在しない縦横比」そのものを弾く。
+      var score = 0;
+      if (navigator.webdriver === true) score += 4;
+      if (/bot|crawler|spider|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|slurp|bingpreview|facebookexternalhit|prerender|chatgpt|claude|perplexity|meta-external/i.test(ua)) score += 4;
+      if (w > 0 && h > 0) {
+        // 正方形は実機に存在しない（1280x1280 等）
+        if (w === h) score += 4;
+        // 横長(h<=w)で幅1024px以上なのに縦横比1.2未満＝実在しない画面。
+        // 実機の下限は 1280x1024 の1.25で、1280x1200(1.07) はここで確実に落ちる。
+        // 相手が高さを1150や1250に変えても同じ条件で捕まる。
+        if (h <= w && w >= 1024 && (w / h) < 1.2) score += 4;
+        // ヘッドレスChromeの既定ウィンドウ（GA4実測でエンゲージメント率0%）
+        if (w === 800 && h === 600) score += 4;
+      }
+      // 以下は補助シグナル。2つ揃うとブロック（単独では実ブラウザでも起こりうる）
+      if (!navigator.languages || navigator.languages.length === 0) score += 2;
+      if (window.outerWidth === 0 || window.outerHeight === 0) score += 2;
+      if (/ Chrome\//.test(ua) && !window.chrome) score += 2;
+      if (score >= 4) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-SB334XMK8L');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SB334XMK8L';
+      document.head.appendChild(s);
+    })();
+    </script>
+    
+    
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1511298796319314" crossorigin="anonymous"></script>
+    
+    <meta name="description" content="World ranking of GDP per capita PPP in 2025 (192 countries): #1 Singapore 156,969Intl $, #2 Luxembourg 152,395Intl $, #3 Ireland 147,878Intl $. Historical data with full table and chart.">
+    
+    <link rel="canonical" href="https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/">
+    <link rel="alternate" hreflang="ja" href="https://www.bizstats-dashboard.com/macro/ranking/gdp_per_capita_ppp/2025/">
+    <link rel="alternate" hreflang="en" href="https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.bizstats-dashboard.com/zh-hans/macro/ranking/gdp_per_capita_ppp/2025/">
+    <link rel="alternate" hreflang="x-default" href="https://www.bizstats-dashboard.com/macro/ranking/gdp_per_capita_ppp/2025/">
+    <link rel="alternate" type="application/rss+xml" title="BizStats-Dashboard Updates" href="/feed/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BizStats-Dashboard">
+    <meta property="og:title" content="GDP per capita PPP by Country in 2025 — Historical World Ranking | BizStats-Dashboard">
+    <meta property="og:description" content="World ranking of GDP per capita PPP in 2025 (192 countries): #1 Singapore 156,969Intl $, #2 Luxembourg 152,395Intl $, #3 Ireland 147,878Intl $. Historical data with full table and chart.">
+    <meta property="og:url" content="https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/">
+    <meta property="og:image" content="https://www.bizstats-dashboard.com/og.png?p=/macro/ranking/gdp_per_capita_ppp/2025/&amp;l=en">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GDP per capita PPP by Country in 2025 — Historical World Ranking | BizStats-Dashboard">
+    <meta name="twitter:description" content="World ranking of GDP per capita PPP in 2025 (192 countries): #1 Singapore 156,969Intl $, #2 Luxembourg 152,395Intl $, #3 Ireland 147,878Intl $. Historical data with full table and chart.">
+    <meta name="twitter:image" content="https://www.bizstats-dashboard.com/og.png?p=/macro/ranking/gdp_per_capita_ppp/2025/&amp;l=en">
+    <link rel="icon" type="image/svg+xml" href="/static/core/img/favicon.svg">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    
+    <title>GDP per capita PPP by Country in 2025 — Historical World Ranking | BizStats-Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/static/core/css/style.min.css?v=7" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css" rel="stylesheet">
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/en/">
+                <i class="bi bi-bar-chart-line"></i> BizStats-Dashboard
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/en/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/en/calendar/"><i class="bi bi-calendar-week"></i> Calendar</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            World Statistics
+                        </a>
+                        <div class="dropdown-menu mega-menu p-3">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Macroeconomic Indicators</h6>
+                                    <a class="dropdown-item" href="/en/macro/ranking/"><i class="bi bi-trophy-fill"></i> World Rankings</a>
+                                    <a class="dropdown-item" href="/en/macro/gdp/"><i class="bi bi-cash-stack"></i> GDP</a>
+                                    <a class="dropdown-item" href="/en/macro/inflation/"><i class="bi bi-arrow-up-circle-fill"></i> Inflation & Prices</a>
+                                    <a class="dropdown-item" href="/en/macro/debt/"><i class="bi bi-bank"></i> Government Debt & Fiscal</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/unemployment_rate/"><i class="bi bi-briefcase-fill"></i> Unemployment Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/population/"><i class="bi bi-people-fill"></i> Population & Aging</a>
+                                    <a class="dropdown-item" href="/en/macro/productivity/"><i class="bi bi-person-gear"></i> Labor Productivity</a>
+                                    <a class="dropdown-item" href="/en/macro/housing-price/"><i class="bi bi-house-fill"></i> Housing Price Index</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/current_account_gdp/"><i class="bi bi-arrow-left-right"></i> Current Account</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/gross_savings_gdp/"><i class="bi bi-piggy-bank-fill"></i> Gross Savings Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/fdi_inflow_gdp/"><i class="bi bi-box-arrow-in-down"></i> FDI Inflows</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/labor_participation/"><i class="bi bi-person-check-fill"></i> Labor Participation</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/fertility_rate/"><i class="bi bi-heart-pulse-fill"></i> Total Fertility Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/urbanization_rate/"><i class="bi bi-buildings-fill"></i> Urbanization Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/net_migration/"><i class="bi bi-person-walking"></i> Net Migration</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/consumer_confidence/"><i class="bi bi-emoji-smile"></i> Consumer Sentiment</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/oecd_cli/"><i class="bi bi-signpost-split"></i> Leading Indicator (CLI)</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Market Indicators</h6>
+                                    <a class="dropdown-item" href="/en/rates/indicator/policy_rate/"><i class="bi bi-bank2"></i> Policy Rate</a>
+                                    <a class="dropdown-item" href="/en/rates/indicator/bond_yield_10y/"><i class="bi bi-graph-up"></i> 10-Year Government Bond Yield</a>
+                                    <a class="dropdown-item" href="/en/rates/indicator/stock_index/"><i class="bi bi-bar-chart-line-fill"></i> Stock Market Index</a>
+                                    <a class="dropdown-item" href="/en/rates/indicator/exchange_rate/"><i class="bi bi-currency-exchange"></i> Exchange Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/credit_private_gdp/"><i class="bi bi-credit-card-fill"></i> Private Credit</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/lending_rate/"><i class="bi bi-percent"></i> Lending Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/real_interest_rate/"><i class="bi bi-percent"></i> Real Interest Rate</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/household_debt_gdp/"><i class="bi bi-house-exclamation-fill"></i> Household Debt</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/yield_spread/"><i class="bi bi-arrow-down-up"></i> Yield Spread</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Industry Statistics</h6>
+                                    <a class="dropdown-item" href="/en/macro/electricity/"><i class="bi bi-lightning-fill"></i> Electricity Statistics</a>
+                                    <a class="dropdown-item" href="/en/macro/car-sales/"><i class="bi bi-car-front-fill"></i> Car Sales Statistics</a>
+                                    <a class="dropdown-item" href="/en/macro/industry/crude-steel/"><i class="bi bi-building-fill"></i> Crude Steel Production Capacity</a>
+                                    <a class="dropdown-item" href="/en/macro/semiconductor/"><i class="bi bi-cpu-fill"></i> Semiconductor Statistics</a>
+                                    <a class="dropdown-item" href="/en/macro/logistics/"><i class="bi bi-box-seam-fill"></i> Logistics Statistics</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/co2_per_capita/"><i class="bi bi-cloud-fill"></i> CO2 Emissions</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/rd_expenditure_gdp/"><i class="bi bi-lightbulb-fill"></i> R&D Expenditure</a>
+                                    <a class="dropdown-item" href="/en/macro/indicator/tourism_arrivals/"><i class="bi bi-airplane-fill"></i> Tourism Arrivals</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Japan Statistics
+                        </a>
+                        <div class="dropdown-menu mega-menu p-3">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Macro & Business Cycle</h6>
+                                    <a class="dropdown-item" href="/en/japan/gdp/"><i class="bi bi-graph-up-arrow"></i> GDP</a>
+                                    <a class="dropdown-item" href="/en/japan/population/"><i class="bi bi-people-fill"></i> Population Estimates</a>
+                                    <a class="dropdown-item" href="/en/japan/business-cycle/"><i class="bi bi-activity"></i> Business Cycle Indicators</a>
+                                    <h6 class="dropdown-header mt-2">Prices & Household</h6>
+                                    <a class="dropdown-item" href="/en/japan/cpi/"><i class="bi bi-arrow-up-circle-fill"></i> Consumer Price Index</a>
+                                    <a class="dropdown-item" href="/en/japan/household/"><i class="bi bi-cart-fill"></i> Household Survey</a>
+                                    <h6 class="dropdown-header mt-2">Employment & Wages</h6>
+                                    <a class="dropdown-item" href="/en/japan/labor/"><i class="bi bi-briefcase-fill"></i> Labor Force Survey</a>
+                                    <a class="dropdown-item" href="/en/japan/wage/"><i class="bi bi-currency-yen"></i> Monthly Labor Statistics</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Industry & Trade</h6>
+                                    <a class="dropdown-item" href="/en/japan/iip/"><i class="bi bi-gear-fill"></i> Industrial Production Index</a>
+                                    <a class="dropdown-item" href="/en/japan/machine-orders/"><i class="bi bi-tools"></i> Machine Orders</a>
+                                    <a class="dropdown-item" href="/en/japan/trade/"><i class="bi bi-globe2"></i> Trade Statistics</a>
+                                    <a class="dropdown-item" href="/en/japan/direct-investment/"><i class="bi bi-arrow-left-right"></i> Direct Investment</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Other Industries</h6>
+                                    <a class="dropdown-item" href="/en/japan/commerce/"><i class="bi bi-shop"></i> Commercial Sales Statistics</a>
+                                    <a class="dropdown-item" href="/en/japan/semiconductor-equip/"><i class="bi bi-cpu"></i> Semiconductor Equipment</a>
+                                    <a class="dropdown-item" href="/en/japan/inbound-visitor/"><i class="bi bi-airplane"></i> Inbound Visitors</a>
+                                    <a class="dropdown-item" href="/en/japan/housing-starts/"><i class="bi bi-house-fill"></i> Housing Starts Statistics</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            US Statistics
+                        </a>
+                        <div class="dropdown-menu mega-menu p-3">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Macro & Industry</h6>
+                                    <a class="dropdown-item" href="/en/us/gdp/"><i class="bi bi-graph-up-arrow"></i> GDP</a>
+                                    <a class="dropdown-item" href="/en/us/iip/"><i class="bi bi-gear-fill"></i> Industrial Production Index</a>
+                                    <a class="dropdown-item" href="/en/us/trade/"><i class="bi bi-globe2"></i> Trade Statistics</a>
+                                    <a class="dropdown-item" href="/en/us/housing/"><i class="bi bi-house-fill"></i> Housing Starts</a>
+                                    <a class="dropdown-item" href="/en/us/home-price/"><i class="bi bi-house-door-fill"></i> Case-Shiller Home Price</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Business Cycle & Prices</h6>
+                                    <a class="dropdown-item" href="/en/us/confidence/"><i class="bi bi-building"></i> Business Confidence Index</a>
+                                    <a class="dropdown-item" href="/en/us/ism/"><i class="bi bi-speedometer2"></i> ISM Business Index</a>
+                                    <a class="dropdown-item" href="/en/us/sentiment/"><i class="bi bi-emoji-smile"></i> Consumer Sentiment</a>
+                                    <a class="dropdown-item" href="/en/us/cpi/"><i class="bi bi-arrow-up-circle-fill"></i> CPI</a>
+                                    <a class="dropdown-item" href="/en/us/pce/"><i class="bi bi-percent"></i> PCE Deflator</a>
+                                    <a class="dropdown-item" href="/en/us/consumption/"><i class="bi bi-cart-fill"></i> Personal Consumption Expenditures</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Employment & Wages</h6>
+                                    <a class="dropdown-item" href="/en/us/employment/"><i class="bi bi-briefcase-fill"></i> Employment Statistics</a>
+                                    <a class="dropdown-item" href="/en/us/wage/"><i class="bi bi-currency-dollar"></i> Average Hourly Earnings</a>
+                                    <a class="dropdown-item" href="/en/us/jobless/"><i class="bi bi-person-x-fill"></i> Jobless Claims</a>
+                                    <h6 class="dropdown-header mt-2">Finance</h6>
+                                    <a class="dropdown-item" href="/en/us/money/"><i class="bi bi-cash-stack"></i> Money Stock</a>
+                                    <a class="dropdown-item" href="/en/us/fed-balance-sheet/"><i class="bi bi-bank"></i> Fed Balance Sheet</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            China Statistics
+                        </a>
+                        <div class="dropdown-menu mega-menu p-3">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Macro & Industry</h6>
+                                    <a class="dropdown-item" href="/en/china/gdp/"><i class="bi bi-graph-up-arrow"></i> GDP</a>
+                                    <a class="dropdown-item" href="/en/china/industrial/"><i class="bi bi-gear-fill"></i> Industrial Production</a>
+                                    <a class="dropdown-item" href="/en/china/retail/"><i class="bi bi-cart-fill"></i> Retail Sales</a>
+                                    <a class="dropdown-item" href="/en/china/investment/"><i class="bi bi-building"></i> Fixed Asset Investment</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Trade & Real Estate</h6>
+                                    <a class="dropdown-item" href="/en/china/trade/"><i class="bi bi-globe2"></i> Trade Statistics</a>
+                                    <a class="dropdown-item" href="/en/china/real-estate/"><i class="bi bi-house-fill"></i> Real Estate</a>
+                                    <h6 class="dropdown-header mt-2">Business Cycle & Prices</h6>
+                                    <a class="dropdown-item" href="/en/china/pmi/"><i class="bi bi-activity"></i> PMI</a>
+                                    <a class="dropdown-item" href="/en/china/cpi/"><i class="bi bi-arrow-up-circle-fill"></i> CPI</a>
+                                    <a class="dropdown-item" href="/en/china/ppi/"><i class="bi bi-percent"></i> PPI</a>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="dropdown-header">Employment & Finance</h6>
+                                    <a class="dropdown-item" href="/en/china/unemployment/"><i class="bi bi-briefcase-fill"></i> Unemployment Rate</a>
+                                    <a class="dropdown-item" href="/en/china/money/"><i class="bi bi-cash-stack"></i> Money Supply</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/en/blog/">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/en/glossary/">Glossary</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-translate"></i> EN
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            
+                            <li><a class="dropdown-item " href="/macro/ranking/gdp_per_capita_ppp/2025/" hreflang="ja">🇯🇵 日本語</a></li>
+                            <li><a class="dropdown-item active" href="/en/macro/ranking/gdp_per_capita_ppp/2025/" hreflang="en">🇺🇸 English</a></li>
+                            <li><a class="dropdown-item " href="/zh-hans/macro/ranking/gdp_per_capita_ppp/2025/" hreflang="zh-Hans">🇨🇳 简体中文</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/en/macro/ranking/">World Rankings</a></li>
+        <li class="breadcrumb-item active">GDP per capita PPP</li>
+    </ol>
+</nav>
+
+        
+<h1 class="h3 mb-2">GDP per capita PPP by Country in 2025 — Historical World Ranking</h1>
+<p class="text-muted small mb-3">
+    
+    Historical ranking of GDP per capita PPP in 2025 (unit: Intl $), covering 192 countries and regions in descending order.
+    <a href="/en/macro/ranking/gdp_per_capita_ppp/">See the latest ranking →</a>
+    
+</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-bar-chart-fill"></i> Top 15 Countries</h2>
+        <div style="position:relative;height:480px;">
+            <canvas id="rankingChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body table-responsive">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-trophy-fill text-warning"></i> Full Ranking Table</h2>
+        <table class="table table-sm table-striped align-middle" style="max-width: 640px;">
+            <thead>
+                <tr>
+                    <th style="width:4rem;">Rank</th>
+                    <th>Country</th>
+                    <th class="text-end">Intl $</th>
+                    <th class="text-end" style="width:5rem;">Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td class="fw-bold">1</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/SGP/" class="text-decoration-none">Singapore</a>
+                        
+                    </td>
+                    <td class="text-end">156,969</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">2</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lu.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LUX/" class="text-decoration-none">Luxembourg</a>
+                        
+                    </td>
+                    <td class="text-end">152,395</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">3</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ie.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/IRL/" class="text-decoration-none">Ireland</a>
+                        
+                    </td>
+                    <td class="text-end">147,878</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">4</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mo.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MAC/" class="text-decoration-none">Macao SAR</a>
+                        
+                    </td>
+                    <td class="text-end">132,648</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">5</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/qa.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/QAT/" class="text-decoration-none">Qatar</a>
+                        
+                    </td>
+                    <td class="text-end">122,283</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">6</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/no.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/NOR/" class="text-decoration-none">Norway</a>
+                        
+                    </td>
+                    <td class="text-end">106,694</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">7</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ch.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/CHE/" class="text-decoration-none">Switzerland</a>
+                        
+                    </td>
+                    <td class="text-end">97,659</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">8</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BRN/" class="text-decoration-none">Brunei Darussalam</a>
+                        
+                    </td>
+                    <td class="text-end">94,472</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">9</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gy.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GUY/" class="text-decoration-none">Guyana</a>
+                        
+                    </td>
+                    <td class="text-end">94,189</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">10</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/us.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/USA/" class="text-decoration-none">United States</a>
+                        
+                    </td>
+                    <td class="text-end">89,599</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">11</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TWN/" class="text-decoration-none">Taiwan Province of China</a>
+                        
+                    </td>
+                    <td class="text-end">85,127</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">12</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/dk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/DNK/" class="text-decoration-none">Denmark</a>
+                        
+                    </td>
+                    <td class="text-end">84,763</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">13</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ae.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ARE/" class="text-decoration-none">United Arab Emirates</a>
+                        
+                    </td>
+                    <td class="text-end">84,403</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">14</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/nl.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/NLD/" class="text-decoration-none">Netherlands</a>
+                        
+                    </td>
+                    <td class="text-end">84,035</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">15</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SMR/" class="text-decoration-none">San Marino</a>
+                        
+                    </td>
+                    <td class="text-end">82,886</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">16</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/is.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ISL/" class="text-decoration-none">Iceland</a>
+                        
+                    </td>
+                    <td class="text-end">80,466</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">17</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/hk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/HKG/" class="text-decoration-none">Hong Kong SAR</a>
+                        
+                    </td>
+                    <td class="text-end">78,919</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">18</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MLT/" class="text-decoration-none">Malta</a>
+                        
+                    </td>
+                    <td class="text-end">78,711</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">19</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/be.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/BEL/" class="text-decoration-none">Belgium</a>
+                        
+                    </td>
+                    <td class="text-end">75,882</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">20</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/at.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/AUT/" class="text-decoration-none">Austria</a>
+                        
+                    </td>
+                    <td class="text-end">74,852</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">21</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sa.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/SAU/" class="text-decoration-none">Saudi Arabia</a>
+                        
+                    </td>
+                    <td class="text-end">74,668</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">22</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/de.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/DEU/" class="text-decoration-none">Germany</a>
+                        
+                    </td>
+                    <td class="text-end">73,553</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">23</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/se.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/SWE/" class="text-decoration-none">Sweden</a>
+                        
+                    </td>
+                    <td class="text-end">73,070</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">24</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ad.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/AND/" class="text-decoration-none">Andorra</a>
+                        
+                    </td>
+                    <td class="text-end">72,359</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">25</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/au.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/AUS/" class="text-decoration-none">Australia</a>
+                        
+                    </td>
+                    <td class="text-end">71,431</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">26</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bh.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BHR/" class="text-decoration-none">Bahrain</a>
+                        
+                    </td>
+                    <td class="text-end">69,271</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">27</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/fi.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/FIN/" class="text-decoration-none">Finland</a>
+                        
+                    </td>
+                    <td class="text-end">66,512</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">28</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/fr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/FRA/" class="text-decoration-none">France</a>
+                        
+                    </td>
+                    <td class="text-end">66,061</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">29</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ca.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/CAN/" class="text-decoration-none">Canada</a>
+                        
+                    </td>
+                    <td class="text-end">65,500</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">30</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cy.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CYP/" class="text-decoration-none">Cyprus</a>
+                        
+                    </td>
+                    <td class="text-end">65,304</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">31</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/KOR/" class="text-decoration-none">South Korea</a>
+                        
+                    </td>
+                    <td class="text-end">65,080</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">32</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gb.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/GBR/" class="text-decoration-none">United Kingdom</a>
+                        
+                    </td>
+                    <td class="text-end">63,759</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">33</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/it.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ITA/" class="text-decoration-none">Italy</a>
+                        
+                    </td>
+                    <td class="text-end">63,126</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">34</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/CZE/" class="text-decoration-none">Czech Republic</a>
+                        
+                    </td>
+                    <td class="text-end">59,853</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">35</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/si.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SVN/" class="text-decoration-none">Slovenia</a>
+                        
+                    </td>
+                    <td class="text-end">57,716</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">36</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LTU/" class="text-decoration-none">Lithuania</a>
+                        
+                    </td>
+                    <td class="text-end">57,201</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">37</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/es.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ESP/" class="text-decoration-none">Spain</a>
+                        
+                    </td>
+                    <td class="text-end">56,888</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">38</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sx.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SXM/" class="text-decoration-none">Sint Maarten (Dutch part)</a>
+                        
+                    </td>
+                    <td class="text-end">56,490</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">39</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/nz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/NZL/" class="text-decoration-none">New Zealand</a>
+                        
+                    </td>
+                    <td class="text-end">55,781</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">40</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/il.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ISR/" class="text-decoration-none">Israel</a>
+                        
+                    </td>
+                    <td class="text-end">55,766</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">41</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pl.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/POL/" class="text-decoration-none">Poland</a>
+                        
+                    </td>
+                    <td class="text-end">55,340</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr class="table-warning">
+                    <td class="fw-bold">42</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/jp.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/JPN/" class="text-decoration-none">Japan</a>
+                        
+                    </td>
+                    <td class="text-end">54,815</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">43</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/KWT/" class="text-decoration-none">Kuwait</a>
+                        
+                    </td>
+                    <td class="text-end">52,866</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">44</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PRI/" class="text-decoration-none">Puerto Rico</a>
+                        
+                    </td>
+                    <td class="text-end">51,489</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">45</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/hr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/HRV/" class="text-decoration-none">Croatia</a>
+                        
+                    </td>
+                    <td class="text-end">51,453</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">46</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/PRT/" class="text-decoration-none">Portugal</a>
+                        
+                    </td>
+                    <td class="text-end">49,753</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">47</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ee.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/EST/" class="text-decoration-none">Estonia</a>
+                        
+                    </td>
+                    <td class="text-end">49,087</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">48</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ru.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/RUS/" class="text-decoration-none">Russian Federation</a>
+                        
+                    </td>
+                    <td class="text-end">49,049</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">49</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ro.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ROU/" class="text-decoration-none">Romania</a>
+                        
+                    </td>
+                    <td class="text-end">48,847</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">50</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/hu.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/HUN/" class="text-decoration-none">Hungary</a>
+                        
+                    </td>
+                    <td class="text-end">48,157</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">51</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SVK/" class="text-decoration-none">Slovak Republic</a>
+                        
+                    </td>
+                    <td class="text-end">47,597</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">52</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/GRC/" class="text-decoration-none">Greece</a>
+                        
+                    </td>
+                    <td class="text-end">44,985</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">53</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/KAZ/" class="text-decoration-none">Kazakhstan</a>
+                        
+                    </td>
+                    <td class="text-end">44,778</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">54</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lv.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LVA/" class="text-decoration-none">Latvia</a>
+                        
+                    </td>
+                    <td class="text-end">44,106</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">55</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/TUR/" class="text-decoration-none">Türkiye, Republic of</a>
+                        
+                    </td>
+                    <td class="text-end">43,786</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">56</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/my.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/MYS/" class="text-decoration-none">Malaysia</a>
+                        
+                    </td>
+                    <td class="text-end">43,665</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">57</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pa.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PAN/" class="text-decoration-none">Panama</a>
+                        
+                    </td>
+                    <td class="text-end">43,651</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">58</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BGR/" class="text-decoration-none">Bulgaria</a>
+                        
+                    </td>
+                    <td class="text-end">42,477</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">59</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/om.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/OMN/" class="text-decoration-none">Oman</a>
+                        
+                    </td>
+                    <td class="text-end">42,211</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">60</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sc.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SYC/" class="text-decoration-none">Seychelles</a>
+                        
+                    </td>
+                    <td class="text-end">42,110</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">61</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bs.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BHS/" class="text-decoration-none">Bahamas, The</a>
+                        
+                    </td>
+                    <td class="text-end">42,003</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">62</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/uy.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/URY/" class="text-decoration-none">Uruguay</a>
+                        
+                    </td>
+                    <td class="text-end">37,190</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">63</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mv.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MDV/" class="text-decoration-none">Maldives</a>
+                        
+                    </td>
+                    <td class="text-end">36,066</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">64</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TTO/" class="text-decoration-none">Trinidad and Tobago</a>
+                        
+                    </td>
+                    <td class="text-end">35,900</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">65</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cl.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/CHL/" class="text-decoration-none">Chile</a>
+                        
+                    </td>
+                    <td class="text-end">35,286</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">66</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/me.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MNE/" class="text-decoration-none">Montenegro</a>
+                        
+                    </td>
+                    <td class="text-end">34,408</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">67</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/KNA/" class="text-decoration-none">Saint Kitts and Nevis</a>
+                        
+                    </td>
+                    <td class="text-end">34,096</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">68</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/by.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BLR/" class="text-decoration-none">Belarus</a>
+                        
+                    </td>
+                    <td class="text-end">34,069</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">69</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mu.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MUS/" class="text-decoration-none">Mauritius</a>
+                        
+                    </td>
+                    <td class="text-end">33,024</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">70</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/rs.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SRB/" class="text-decoration-none">Serbia</a>
+                        
+                    </td>
+                    <td class="text-end">32,742</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">71</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CRI/" class="text-decoration-none">Costa Rica</a>
+                        
+                    </td>
+                    <td class="text-end">31,485</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">72</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ag.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ATG/" class="text-decoration-none">Antigua and Barbuda</a>
+                        
+                    </td>
+                    <td class="text-end">31,380</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">73</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ar.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ARG/" class="text-decoration-none">Argentina</a>
+                        
+                    </td>
+                    <td class="text-end">31,311</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">74</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ge.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GEO/" class="text-decoration-none">Georgia</a>
+                        
+                    </td>
+                    <td class="text-end">31,090</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">75</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/do.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/DOM/" class="text-decoration-none">Dominican Republic</a>
+                        
+                    </td>
+                    <td class="text-end">30,538</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">76</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MKD/" class="text-decoration-none">North Macedonia </a>
+                        
+                    </td>
+                    <td class="text-end">29,510</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">77</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lc.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LCA/" class="text-decoration-none">Saint Lucia</a>
+                        
+                    </td>
+                    <td class="text-end">29,258</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">78</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/CHN/" class="text-decoration-none">China</a>
+                        
+                    </td>
+                    <td class="text-end">29,191</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">79</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/th.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/THA/" class="text-decoration-none">Thailand</a>
+                        
+                    </td>
+                    <td class="text-end">26,359</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">80</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/az.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/AZE/" class="text-decoration-none">Azerbaijan</a>
+                        
+                    </td>
+                    <td class="text-end">26,081</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">81</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mx.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/MEX/" class="text-decoration-none">Mexico</a>
+                        
+                    </td>
+                    <td class="text-end">25,770</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">82</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ga.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GAB/" class="text-decoration-none">Gabon</a>
+                        
+                    </td>
+                    <td class="text-end">24,739</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">83</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/am.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ARM/" class="text-decoration-none">Armenia</a>
+                        
+                    </td>
+                    <td class="text-end">23,954</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">84</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/al.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ALB/" class="text-decoration-none">Albania</a>
+                        
+                    </td>
+                    <td class="text-end">23,327</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">85</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/br.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/BRA/" class="text-decoration-none">Brazil</a>
+                        
+                    </td>
+                    <td class="text-end">23,310</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">86</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bb.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BRB/" class="text-decoration-none">Barbados</a>
+                        
+                    </td>
+                    <td class="text-end">23,184</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">87</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TKM/" class="text-decoration-none">Turkmenistan</a>
+                        
+                    </td>
+                    <td class="text-end">22,856</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">88</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ba.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BIH/" class="text-decoration-none">Bosnia and Herzegovina</a>
+                        
+                    </td>
+                    <td class="text-end">22,830</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">89</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/co.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/COL/" class="text-decoration-none">Colombia</a>
+                        
+                    </td>
+                    <td class="text-end">22,396</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">90</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SUR/" class="text-decoration-none">Suriname</a>
+                        
+                    </td>
+                    <td class="text-end">22,303</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">91</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/eg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/EGY/" class="text-decoration-none">Egypt</a>
+                        
+                    </td>
+                    <td class="text-end">21,759</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">92</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ir.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/IRN/" class="text-decoration-none">Iran</a>
+                        
+                    </td>
+                    <td class="text-end">21,473</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">93</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gd.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GRD/" class="text-decoration-none">Grenada</a>
+                        
+                    </td>
+                    <td class="text-end">21,414</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">94</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/vc.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/VCT/" class="text-decoration-none">Saint Vincent and the Grenadines</a>
+                        
+                    </td>
+                    <td class="text-end">21,235</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">95</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ua.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/UKR/" class="text-decoration-none">Ukraine</a>
+                        
+                    </td>
+                    <td class="text-end">20,904</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">96</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gq.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GNQ/" class="text-decoration-none">Equatorial Guinea</a>
+                        
+                    </td>
+                    <td class="text-end">20,494</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">97</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/xk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/XKX/" class="text-decoration-none">Kosovo</a>
+                        
+                    </td>
+                    <td class="text-end">20,393</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">98</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MNG/" class="text-decoration-none">Mongolia</a>
+                        
+                    </td>
+                    <td class="text-end">20,378</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">99</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/py.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PRY/" class="text-decoration-none">Paraguay</a>
+                        
+                    </td>
+                    <td class="text-end">19,717</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">100</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/md.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MDA/" class="text-decoration-none">Moldova</a>
+                        
+                    </td>
+                    <td class="text-end">19,591</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">101</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/dm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/DMA/" class="text-decoration-none">Dominica</a>
+                        
+                    </td>
+                    <td class="text-end">19,381</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">102</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BWA/" class="text-decoration-none">Botswana</a>
+                        
+                    </td>
+                    <td class="text-end">19,053</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">103</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pe.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/PER/" class="text-decoration-none">Peru</a>
+                        
+                    </td>
+                    <td class="text-end">18,980</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">104</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PLW/" class="text-decoration-none">Palau</a>
+                        
+                    </td>
+                    <td class="text-end">18,958</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">105</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/dz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/DZA/" class="text-decoration-none">Algeria</a>
+                        
+                    </td>
+                    <td class="text-end">18,509</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">106</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ly.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LBY/" class="text-decoration-none">Libya</a>
+                        
+                    </td>
+                    <td class="text-end">17,931</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">107</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BTN/" class="text-decoration-none">Bhutan</a>
+                        
+                    </td>
+                    <td class="text-end">17,722</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">108</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/vn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/VNM/" class="text-decoration-none">Vietnam</a>
+                        
+                    </td>
+                    <td class="text-end">17,688</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">109</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/id.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/IDN/" class="text-decoration-none">Indonesia</a>
+                        
+                    </td>
+                    <td class="text-end">17,634</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">110</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/LKA/" class="text-decoration-none">Sri Lanka</a>
+                        
+                    </td>
+                    <td class="text-end">17,065</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">111</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ec.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ECU/" class="text-decoration-none">Ecuador</a>
+                        
+                    </td>
+                    <td class="text-end">16,805</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">112</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/fj.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/FJI/" class="text-decoration-none">Fiji</a>
+                        
+                    </td>
+                    <td class="text-end">16,366</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">113</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/za.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ZAF/" class="text-decoration-none">South Africa</a>
+                        
+                    </td>
+                    <td class="text-end">16,050</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">114</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/iq.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/IRQ/" class="text-decoration-none">Iraq</a>
+                        
+                    </td>
+                    <td class="text-end">15,391</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">115</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gt.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GTM/" class="text-decoration-none">Guatemala</a>
+                        
+                    </td>
+                    <td class="text-end">15,100</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">116</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TUN/" class="text-decoration-none">Tunisia</a>
+                        
+                    </td>
+                    <td class="text-end">14,983</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">117</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BLZ/" class="text-decoration-none">Belize</a>
+                        
+                    </td>
+                    <td class="text-end">14,921</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">118</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/jm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/JAM/" class="text-decoration-none">Jamaica</a>
+                        
+                    </td>
+                    <td class="text-end">13,924</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">119</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sv.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SLV/" class="text-decoration-none">El Salvador</a>
+                        
+                    </td>
+                    <td class="text-end">13,877</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">120</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SWZ/" class="text-decoration-none">Eswatini</a>
+                        
+                    </td>
+                    <td class="text-end">13,310</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">121</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ph.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/PHL/" class="text-decoration-none">Philippines</a>
+                        
+                    </td>
+                    <td class="text-end">12,920</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">122</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/uz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/UZB/" class="text-decoration-none">Uzbekistan</a>
+                        
+                    </td>
+                    <td class="text-end">12,559</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">123</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/na.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/NAM/" class="text-decoration-none">Namibia</a>
+                        
+                    </td>
+                    <td class="text-end">12,342</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">124</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cv.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CPV/" class="text-decoration-none">Cabo Verde</a>
+                        
+                    </td>
+                    <td class="text-end">12,335</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">125</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/nr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/NRU/" class="text-decoration-none">Nauru</a>
+                        
+                    </td>
+                    <td class="text-end">12,268</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">126</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/in.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/IND/" class="text-decoration-none">India</a>
+                        
+                    </td>
+                    <td class="text-end">12,101</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">127</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/jo.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/JOR/" class="text-decoration-none">Jordan</a>
+                        
+                    </td>
+                    <td class="text-end">11,511</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">128</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bo.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BOL/" class="text-decoration-none">Bolivia</a>
+                        
+                    </td>
+                    <td class="text-end">11,439</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">129</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ma.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/MAR/" class="text-decoration-none">Morocco</a>
+                        
+                    </td>
+                    <td class="text-end">11,437</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">130</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bd.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/BGD/" class="text-decoration-none">Bangladesh</a>
+                        
+                    </td>
+                    <td class="text-end">10,258</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">131</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ao.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/AGO/" class="text-decoration-none">Angola</a>
+                        
+                    </td>
+                    <td class="text-end">10,217</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">132</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/la.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LAO/" class="text-decoration-none">Lao P.D.R.</a>
+                        
+                    </td>
+                    <td class="text-end">10,212</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">133</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ng.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/NGA/" class="text-decoration-none">Nigeria</a>
+                        
+                    </td>
+                    <td class="text-end">9,488</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">134</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/dj.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/DJI/" class="text-decoration-none">Djibouti</a>
+                        
+                    </td>
+                    <td class="text-end">9,408</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">135</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ni.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/NIC/" class="text-decoration-none">Nicaragua</a>
+                        
+                    </td>
+                    <td class="text-end">9,082</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">136</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/KGZ/" class="text-decoration-none">Kyrgyz Republic</a>
+                        
+                    </td>
+                    <td class="text-end">8,870</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">137</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ve.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/VEN/" class="text-decoration-none">Venezuela</a>
+                        
+                    </td>
+                    <td class="text-end">8,785</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">138</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MRT/" class="text-decoration-none">Mauritania</a>
+                        
+                    </td>
+                    <td class="text-end">8,775</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">139</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/kh.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/KHM/" class="text-decoration-none">Cambodia</a>
+                        
+                    </td>
+                    <td class="text-end">8,707</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">140</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gh.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GHA/" class="text-decoration-none">Ghana</a>
+                        
+                    </td>
+                    <td class="text-end">8,410</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">141</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ws.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/WSM/" class="text-decoration-none">Samoa</a>
+                        
+                    </td>
+                    <td class="text-end">8,257</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">142</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ci.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CIV/" class="text-decoration-none">Côte d&#x27;Ivoire</a>
+                        
+                    </td>
+                    <td class="text-end">8,113</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">143</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/to.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TON/" class="text-decoration-none">Tonga</a>
+                        
+                    </td>
+                    <td class="text-end">8,086</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">144</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/hn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/HND/" class="text-decoration-none">Honduras</a>
+                        
+                    </td>
+                    <td class="text-end">7,956</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">145</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/zw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ZWE/" class="text-decoration-none">Zimbabwe</a>
+                        
+                    </td>
+                    <td class="text-end">7,843</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">146</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mh.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MHL/" class="text-decoration-none">Marshall Islands</a>
+                        
+                    </td>
+                    <td class="text-end">7,704</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">147</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ke.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/KEN/" class="text-decoration-none">Kenya</a>
+                        
+                    </td>
+                    <td class="text-end">7,556</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">148</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pk.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/PAK/" class="text-decoration-none">Pakistan</a>
+                        
+                    </td>
+                    <td class="text-end">6,950</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">149</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/COG/" class="text-decoration-none">Congo, Republic of </a>
+                        
+                    </td>
+                    <td class="text-end">6,515</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">150</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/st.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/STP/" class="text-decoration-none">São Tomé and Príncipe</a>
+                        
+                    </td>
+                    <td class="text-end">6,460</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">151</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tv.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TUV/" class="text-decoration-none">Tuvalu</a>
+                        
+                    </td>
+                    <td class="text-end">6,158</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">152</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/np.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/NPL/" class="text-decoration-none">Nepal</a>
+                        
+                    </td>
+                    <td class="text-end">6,140</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">153</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tj.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TJK/" class="text-decoration-none">Tajikistan</a>
+                        
+                    </td>
+                    <td class="text-end">6,089</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">154</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CMR/" class="text-decoration-none">Cameroon</a>
+                        
+                    </td>
+                    <td class="text-end">5,791</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">155</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SEN/" class="text-decoration-none">Senegal</a>
+                        
+                    </td>
+                    <td class="text-end">5,355</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">156</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tl.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TLS/" class="text-decoration-none">Timor-Leste</a>
+                        
+                    </td>
+                    <td class="text-end">5,019</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">157</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ps.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PSE/" class="text-decoration-none">West Bank and Gaza</a>
+                        
+                    </td>
+                    <td class="text-end">5,000</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">158</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/MMR/" class="text-decoration-none">Myanmar</a>
+                        
+                    </td>
+                    <td class="text-end">4,951</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">159</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/fm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/FSM/" class="text-decoration-none">Micronesia, Fed. States of</a>
+                        
+                    </td>
+                    <td class="text-end">4,761</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">160</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gn.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GIN/" class="text-decoration-none">Guinea</a>
+                        
+                    </td>
+                    <td class="text-end">4,751</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">161</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bj.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BEN/" class="text-decoration-none">Benin</a>
+                        
+                    </td>
+                    <td class="text-end">4,719</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">162</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/zm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/ZMB/" class="text-decoration-none">Zambia</a>
+                        
+                    </td>
+                    <td class="text-end">4,503</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">163</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/et.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/indicator/gdp_per_capita_ppp/ETH/" class="text-decoration-none">Ethiopia</a>
+                        
+                    </td>
+                    <td class="text-end">4,420</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">164</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TZA/" class="text-decoration-none">Tanzania</a>
+                        
+                    </td>
+                    <td class="text-end">4,371</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">165</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/rw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/RWA/" class="text-decoration-none">Rwanda</a>
+                        
+                    </td>
+                    <td class="text-end">4,101</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">166</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/km.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/COM/" class="text-decoration-none">Comoros</a>
+                        
+                    </td>
+                    <td class="text-end">4,015</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">167</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ug.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/UGA/" class="text-decoration-none">Uganda</a>
+                        
+                    </td>
+                    <td class="text-end">3,904</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">168</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/pg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/PNG/" class="text-decoration-none">Papua New Guinea</a>
+                        
+                    </td>
+                    <td class="text-end">3,762</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">169</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ki.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/KIR/" class="text-decoration-none">Kiribati</a>
+                        
+                    </td>
+                    <td class="text-end">3,705</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">170</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sl.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SLE/" class="text-decoration-none">Sierra Leone</a>
+                        
+                    </td>
+                    <td class="text-end">3,699</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">171</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gm.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GMB/" class="text-decoration-none">Gambia, The</a>
+                        
+                    </td>
+                    <td class="text-end">3,680</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">172</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/tg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TGO/" class="text-decoration-none">Togo</a>
+                        
+                    </td>
+                    <td class="text-end">3,373</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">173</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/gw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/GNB/" class="text-decoration-none">Guinea-Bissau</a>
+                        
+                    </td>
+                    <td class="text-end">3,279</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">174</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/td.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/TCD/" class="text-decoration-none">Chad</a>
+                        
+                    </td>
+                    <td class="text-end">3,155</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">175</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ls.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LSO/" class="text-decoration-none">Lesotho</a>
+                        
+                    </td>
+                    <td class="text-end">3,089</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">176</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bf.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BFA/" class="text-decoration-none">Burkina Faso</a>
+                        
+                    </td>
+                    <td class="text-end">3,019</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">177</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/vu.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/VUT/" class="text-decoration-none">Vanuatu</a>
+                        
+                    </td>
+                    <td class="text-end">2,996</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">178</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ht.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/HTI/" class="text-decoration-none">Haiti</a>
+                        
+                    </td>
+                    <td class="text-end">2,976</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">179</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ml.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MLI/" class="text-decoration-none">Mali</a>
+                        
+                    </td>
+                    <td class="text-end">2,890</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">180</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sb.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SLB/" class="text-decoration-none">Solomon Islands</a>
+                        
+                    </td>
+                    <td class="text-end">2,712</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">181</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/sd.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SDN/" class="text-decoration-none">Sudan</a>
+                        
+                    </td>
+                    <td class="text-end">2,419</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">182</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ne.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/NER/" class="text-decoration-none">Niger</a>
+                        
+                    </td>
+                    <td class="text-end">2,095</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">183</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mg.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MDG/" class="text-decoration-none">Madagascar</a>
+                        
+                    </td>
+                    <td class="text-end">2,040</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">184</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cd.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/COD/" class="text-decoration-none">Congo, Dem. Rep. of the</a>
+                        
+                    </td>
+                    <td class="text-end">1,975</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">185</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/lr.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/LBR/" class="text-decoration-none">Liberia</a>
+                        
+                    </td>
+                    <td class="text-end">1,961</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">186</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/so.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SOM/" class="text-decoration-none">Somalia</a>
+                        
+                    </td>
+                    <td class="text-end">1,898</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">187</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mw.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MWI/" class="text-decoration-none">Malawi</a>
+                        
+                    </td>
+                    <td class="text-end">1,758</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">188</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/mz.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/MOZ/" class="text-decoration-none">Mozambique</a>
+                        
+                    </td>
+                    <td class="text-end">1,733</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">189</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ye.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/YEM/" class="text-decoration-none">Yemen</a>
+                        
+                    </td>
+                    <td class="text-end">1,674</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">190</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/cf.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/CAF/" class="text-decoration-none">Central African Republic</a>
+                        
+                    </td>
+                    <td class="text-end">1,369</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">191</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/bi.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/BDI/" class="text-decoration-none">Burundi</a>
+                        
+                    </td>
+                    <td class="text-end">989.3</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+                <tr>
+                    <td class="fw-bold">192</td>
+                    <td>
+                        <img loading="lazy" src="https://flagcdn.com/w20/ss.png" width="16" height="12" class="me-1" alt="flag">
+                        
+                        <a href="/en/macro/country/SSD/" class="text-decoration-none">South Sudan, Republic of</a>
+                        
+                    </td>
+                    <td class="text-end">953.7</td>
+                    <td class="text-end text-muted">2025</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="card mb-4">
+    <div class="card-header"><h2 class="h6 mb-0"><i class="bi bi-clock-history"></i> Rankings for Past Years</h2></div>
+    <div class="card-body py-2">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/1980/" class="btn btn-outline-secondary btn-sm">1980</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/1985/" class="btn btn-outline-secondary btn-sm">1985</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/1990/" class="btn btn-outline-secondary btn-sm">1990</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/1995/" class="btn btn-outline-secondary btn-sm">1995</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2000/" class="btn btn-outline-secondary btn-sm">2000</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2001/" class="btn btn-outline-secondary btn-sm">2001</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2002/" class="btn btn-outline-secondary btn-sm">2002</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2003/" class="btn btn-outline-secondary btn-sm">2003</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2004/" class="btn btn-outline-secondary btn-sm">2004</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2005/" class="btn btn-outline-secondary btn-sm">2005</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2006/" class="btn btn-outline-secondary btn-sm">2006</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2007/" class="btn btn-outline-secondary btn-sm">2007</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2008/" class="btn btn-outline-secondary btn-sm">2008</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2009/" class="btn btn-outline-secondary btn-sm">2009</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2010/" class="btn btn-outline-secondary btn-sm">2010</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2011/" class="btn btn-outline-secondary btn-sm">2011</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2012/" class="btn btn-outline-secondary btn-sm">2012</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2013/" class="btn btn-outline-secondary btn-sm">2013</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2014/" class="btn btn-outline-secondary btn-sm">2014</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2015/" class="btn btn-outline-secondary btn-sm">2015</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2016/" class="btn btn-outline-secondary btn-sm">2016</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2017/" class="btn btn-outline-secondary btn-sm">2017</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2018/" class="btn btn-outline-secondary btn-sm">2018</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2019/" class="btn btn-outline-secondary btn-sm">2019</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2020/" class="btn btn-outline-secondary btn-sm">2020</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2021/" class="btn btn-outline-secondary btn-sm">2021</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2022/" class="btn btn-outline-secondary btn-sm">2022</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2023/" class="btn btn-outline-secondary btn-sm">2023</a>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/2024/" class="btn btn-outline-secondary btn-sm">2024</a>
+            
+            
+            
+            <span class="btn btn-primary btn-sm disabled">2025</span>
+            
+            
+            
+            <a href="/en/macro/ranking/gdp_per_capita_ppp/" class="btn btn-outline-primary btn-sm">Latest</a>
+            
+        </div>
+    </div>
+</div>
+
+
+        
+        <div class="card mt-4 mb-3 border-0 bg-light">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="bi bi-journal-text"></i> Explanation</h5>
+                <div class="card-text explanation-text" style="line-height: 1.8;"><p class="mb-2">GDP per capita at PPP is the most reliable measure for comparing living standards across countries, eliminating both exchange rate and price level distortions. In 2024, Luxembourg leads at ~$140,000 (international dollars), while the US stands at ~$85,000, Japan at ~$52,000, and China at ~$25,000. The Japan-China gap narrows significantly compared to nominal measures. Note that small financial centers like Luxembourg and Ireland may overstate this metric due to multinational profit booking.</p></div>
+            </div>
+        </div>
+        
+        
+        <div class="d-flex align-items-center flex-wrap gap-2 mt-3 mb-2">
+            <span class="small text-muted">Share:</span>
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?url=https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/&text=GDP%20per%20capita%20PPP%20by%20Country%20in%202025%20%E2%80%94%20Historical%20World%20Ranking%20%7C%20BizStats-Dashboard" target="_blank" rel="noopener" class="share-btn-x" title="X(Twitter)"><i class="bi bi-twitter-x"></i></a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/" target="_blank" rel="noopener" class="share-btn-linkedin" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/" target="_blank" rel="noopener" class="share-btn-facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+            </div>
+            
+        </div>
+        
+        
+    </main>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "BizStats-Dashboard",
+        "url": "https://www.bizstats-dashboard.com/",
+        "description": "Dashboard for visualizing economic statistics data from countries around the world with charts and tables",
+        "inLanguage": ["ja", "en", "zh-Hans"]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "GDP per capita PPP by Country in 2025 — Historical World Ranking",
+        "description": "World ranking of GDP per capita PPP in 2025 (192 countries): #1 Singapore 156,969Intl $, #2 Luxembourg 152,395Intl $, #3 Ireland 147,878Intl $. Historical data with full table and chart. Data visualized in charts and tables, downloadable as CSV/Excel files.",
+        "url": "https://www.bizstats-dashboard.com/en/macro/ranking/gdp_per_capita_ppp/2025/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@type": "Organization", "name": "BizStats-Dashboard", "url": "https://www.bizstats-dashboard.com/"},
+        "isAccessibleForFree": true,
+        "inLanguage": ["ja", "en", "zh-Hans"],
+        
+        "dateModified": "2026-10-15",
+        "temporalCoverage": "2000/2026"
+    }
+    </script>
+    
+    
+    
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-bar-chart-line"></i> BizStats-Dashboard</h6>
+                    <p class="small text-secondary mb-1">Data is automatically fetched from public APIs. Please verify with original sources for accuracy.</p>
+                    <p class="small text-secondary mb-0"><i class="bi bi-check-circle"></i> Charts and data may be freely quoted and embedded with attribution (page URL).</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-bold mb-2">Site Info</h6>
+                    <ul class="list-unstyled small mb-0 d-flex flex-wrap gap-3">
+                        <li><a href="/en/about/" class="text-secondary text-decoration-none">About</a></li>
+                        <li><a href="/en/blog/" class="text-secondary text-decoration-none">Blog</a></li>
+                        <li><a href="/en/glossary/" class="text-secondary text-decoration-none">Glossary</a></li>
+                        <li><a href="/en/calendar/" class="text-secondary text-decoration-none">Calendar</a></li>
+                        <li><a href="/en/embed-guide/" class="text-secondary text-decoration-none">Embed & Citation Guide</a></li>
+                        <li><a href="/en/sources/" class="text-secondary text-decoration-none">Data Sources</a></li>
+                        <li><a href="/en/terms/" class="text-secondary text-decoration-none">Terms of Use</a></li>
+                        <li><a href="/en/privacy/" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="/en/contact/" class="text-secondary text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-3 mb-2">
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="text-secondary small mb-0">&copy; 2026 BizStats-Dashboard</p>
+                <p class="text-secondary small mb-0">Last data update: 2026-10-15</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // 参照行動のGA4イベント計測（DL・お気に入り。埋め込み/引用は ecCopy 内）
+    (function() {
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest) return;
+            var a = e.target.closest('a.btn-download');
+            if (a) {
+                var href = a.getAttribute('href') || '';
+                if (typeof gtag === 'function') {
+                    gtag('event', 'data_download', {
+                        file_type: href.indexOf('excel') > -1 ? 'excel' : 'csv',
+                        page_path: location.pathname
+                    });
+                }
+                return;
+            }
+            var b = e.target.closest('button');
+            if (b && b.querySelector && b.querySelector('.bi-star') && !b.querySelector('.bi-star-fill')) {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'favorite_add', {page_path: location.pathname});
+                }
+            }
+        }, true);
+    })();
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js"></script>
+    <script>
+    // i18n strings for chart_utils.js
+    window.CHART_I18N = {
+        forecast: 'Forecast',
+        forecastLabel: '← Actual | Forecast →',
+        displayPeriod: 'Display Period',
+        start: 'Start',
+        end: 'End',
+        total: 'Total',
+        year: 'Year',
+        month: 'Month',
+        chartDL: 'Download chart image',
+        transpose: 'Transpose',
+        faqSuffix: '?',
+        dateYMD: 'Date',
+        dateYM: 'Year/Month',
+        dateY: 'Year',
+        favAdd: 'Add to favorites',
+        favRemove: 'Remove from favorites',
+    };
+    </script>
+    <script src="/static/core/js/chart_utils.min.js?v=43"></script>
+    
+    
+<script>
+(function() {
+    var data = {"labels": ["Singapore", "Luxembourg", "Ireland", "Macao SAR", "Qatar", "Norway", "Switzerland", "Brunei Darussalam", "Guyana", "United States", "Taiwan Province of China", "Denmark", "United Arab Emirates", "Netherlands", "San Marino"], "values": [156969.073, 152394.648, 147878.191, 132648.291, 122283.218, 106694.122, 97659.278, 94472.473, 94189.295, 89598.86, 85126.907, 84762.884, 84402.77, 84035.223, 82886.405], "iso2": ["sg", "lu", "ie", "mo", "qa", "no", "ch", "bn", "gy", "us", "tw", "dk", "ae", "nl", "sm"]};
+    var ctx = document.getElementById('rankingChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                data: data.values,
+                backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                borderColor: 'rgba(13, 110, 253, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true } }
+        }
+    });
+})();
+</script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.table-responsive').forEach(function(el) {
+            el.scrollLeft = el.scrollWidth;
+        });
+    });
+    </script>
+</body>
+</html>
