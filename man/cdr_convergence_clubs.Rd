@@ -40,8 +40,8 @@ when the one-sided \eqn{t}-statistic on \eqn{b} exceeds \eqn{-1.65}
 otherwise the OLS covariance).
 }
 \details{
-The bundled panel is only a few years long, far short of what the
-asymptotics assume; treat the result as a mechanical demonstration.
+The bundled panel (30 years, 79 countries) is still short of what the
+asymptotics assume; treat the result as indicative.
 }
 \examples{
 cdr_convergence_clubs()

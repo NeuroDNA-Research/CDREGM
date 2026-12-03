@@ -1,10 +1,12 @@
 #' Refresh the Bundled CDR Datasets
 #'
-#' Re-downloads the indicator panel (World Bank WDI/WGI and V-Dem) and the
-#' natural-resource-rent series, and reassembles the [indicators] and
-#' [countries] data frames.  Latitudes are static and carried over from the
-#' current [countries] dataset.  Intended for package maintenance -- run
-#' it, inspect the result, then save it into `data-raw/`.
+#' Re-downloads the indicator panel from the live sources (World Bank
+#' WDI/WGI and V-Dem) in the paper format of [indicators], and returns it
+#' with the (static) [countries] metadata.  Intended for package
+#' maintenance and sensitivity work -- the bundled [indicators] is built
+#' from the yearly CDR workbooks by `data-raw/cdr_workbooks.R`, and a live
+#' panel substitutes modern constructs for some inputs (see
+#' [get_country_indicators()]).
 #'
 #' @param codes ISO-2 codes.  `NULL` (default) uses the CDR country set.
 #' @param start_year,end_year Year window for the indicator panel.  `NULL`
@@ -17,7 +19,7 @@
 #' @seealso [get_country_indicators()], [cdr_historical_panel()]
 #'
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'   fresh <- cdr_update_data()
 #'   str(fresh$indicators)
 #' }
@@ -28,11 +30,8 @@ cdr_update_data <- function(codes = NULL, start_year = NULL, end_year = NULL,
   if (!requireNamespace("wbstats", quietly = TRUE))
     stop("Package 'wbstats' is required.", call. = FALSE)
 
-  base_cty <- CDREGM::countries
-  if (is.null(codes)) {
-    codes <- base_cty$code
-    codes[is.na(codes)] <- "NA"
-  }
+  codes <- .cdr_codes(codes)
+  countries <- CDREGM::countries
 
   indicators <- if (is.null(start_year) && is.null(end_year)) {
     get_country_indicators(countries = codes)
@@ -42,24 +41,6 @@ cdr_update_data <- function(codes = NULL, start_year = NULL, end_year = NULL,
       end_year   = end_year,
       codes      = codes, refresh = TRUE)
   }
-
-  nr <- .fetch_wb_indicators(
-    countries = codes,
-    codes     = c(natural_resources = "NY.GDP.TOTL.RT.ZS"),
-    start_yr  = as.integer(format(Sys.Date(), "%Y")) - 6L,
-    end_yr    = as.integer(format(Sys.Date(), "%Y")))
-  nr <- nr[!is.na(nr$natural_resources), , drop = FALSE]
-  nr <- nr[order(nr$iso2c, -nr$year), , drop = FALSE]
-  nr <- nr[!duplicated(nr$iso2c), , drop = FALSE]      # latest per country
-
-  countries <- base_cty
-  countries$code[is.na(countries$code)] <- "NA"
-  hit <- match(countries$code, nr$iso2c)
-  countries$natural_resources <- ifelse(is.na(hit), countries$natural_resources,
-                                        nr$natural_resources[hit])
-  countries$natural_resources_year <- ifelse(is.na(hit),
-                                             countries$natural_resources_year,
-                                             nr$year[hit])
 
   if (!is.null(path)) {
     dir.create(path, showWarnings = FALSE, recursive = TRUE)

@@ -30,13 +30,14 @@ A data frame with the same columns as \link{indicators} covering
 file path is in \code{attr(, "cache")}.
 }
 \description{
-Downloads annual GDP, market capitalization, democracy, corruption, and
-population for the CDR countries over a multi-year window and caches the
-result locally, so the time-invariance analyses can be run on a long
-series rather than the few years shipped in \link{indicators}.
+Downloads annual GDP, market capitalization, democracy, corruption,
+natural-resource rents and population for the CDR countries over a
+multi-year window from the live sources used by
+\code{\link[=get_country_indicators]{get_country_indicators()}}, in the same paper format as \link{indicators},
+and caches the result locally.
 }
 \examples{
-\dontrun{
+if (interactive()) {
   hp <- cdr_historical_panel(1995)
   table(hp$year)
 }

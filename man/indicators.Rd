@@ -3,36 +3,70 @@
 \docType{data}
 \name{indicators}
 \alias{indicators}
-\title{Country Indicator Panel Dataset}
+\title{CDR Country Indicator Panel, 1995-2024}
 \format{
-A data frame with 395 rows and 7 variables:
+A data frame with 2370 rows (79 countries x 30 years) and 13
+variables:
 \describe{
 \item{iso2c}{ISO 2-letter country code (character)}
 \item{year}{Reference year (integer)}
-\item{gdp}{GDP, current USD — WB WDI \code{NY.GDP.MKTP.CD} (numeric)}
-\item{capitalization}{Market capitalisation of listed companies as \\% of GDP —
-WB WDI \code{CM.MKT.LCAP.GD.ZS}; \code{NA} when unavailable (numeric)}
-\item{democracy}{V-Dem electoral democracy index, 0–1 — \code{v2x_polyarchy} (numeric)}
-\item{corruption}{WB WGI Control of Corruption estimate, –2.5 to +2.5 —
-\code{GOV_WGI_CC.EST}; higher = less corrupt (numeric)}
-\item{population}{Total population — WB WDI \code{SP.POP.TOTL} (numeric)}
+\item{gdp_pc}{Real GDP per capita, PPP international dollars (numeric)}
+\item{gdp}{Total PPP GDP, \code{gdp_pc * population} (numeric)}
+\item{capitalization}{Market capitalization of listed domestic
+companies, current US dollars; \code{NA} when unavailable (numeric)}
+\item{capitalization_pc}{\code{capitalization / population} -- the C input
+(numeric)}
+\item{democracy_rank}{Democracy rank among the 79 countries in that
+year, 1 = most democratic -- the D input (integer)}
+\item{corruption_rank}{Corruption rank among the 79 countries in that
+year, 1 = least corrupt -- the R input (integer)}
+\item{natural_resources}{Total natural resource rents, \\% of GDP
+(numeric)}
+\item{natural_resources_pc}{\code{natural_resources * gdp_pc / 100} -- the
+N input (numeric)}
+\item{population}{Total population (numeric)}
+\item{capitalization_source}{\code{"workbook"}, \code{"wdi"} (World Bank fill) or
+\code{"supplement"} (exchange / CEIC fill); \code{NA} when missing (character)}
+\item{carried_from_2014}{\code{TRUE} when the non-GDP inputs are copies of
+the 2014 values (logical)}
 }
 }
 \source{
+Yearly CDR workbooks (IMF WEO PPP GDP; World Bank WDI market
+capitalization and population; Democracy Ranking / EIU Democracy Index;
+Transparency International CPI; World Bank natural resource rents).
+See \code{attr(indicators, "sources")}.
+
 World Bank WDI: \url{https://databank.worldbank.org/source/world-development-indicators}
-
-World Bank WGI: \url{https://info.worldbank.org/governance/wgi/}
-
-V-Dem Dataset v14: \url{https://www.v-dem.net/}
 }
 \usage{
 indicators
 }
 \description{
-Annual panel of economic and governance indicators for the 79 CDR countries,
-covering 2021–2025.  Downloaded from the World Bank WDI/WGI APIs and the
-V-Dem project; see \code{attr(indicators, "sources")} for full provenance.
-Missing values are \code{NA}; no back-filling is applied.
-Refresh with \code{source("data-raw/fetch_indicators.R")}.
+Annual panel of the raw CDR model inputs for the 79 CDR countries,
+1995-2024, in the format of the published 2014 CDR model (Ridley & Khan,
+2018; Ridley & Llaugel, 2018).  Built by \code{data-raw/cdr_workbooks.R} from
+the yearly CDR workbooks (1995-2016 historic files and the 2017-2024
+files in \verb{sources/}), harmonised so that every year uses the same data
+types and calculations as the 2014 model.  \code{\link[=cdr_build_panel]{cdr_build_panel()}} turns it
+into the standardized C, D, R, N variables, year by year.
+}
+\details{
+\strong{Harmonisation.}  The 2017-2024 workbooks store governance \emph{scores}
+(EIU Democracy Index, TI CPI) where the paper uses \emph{ranks}; these are
+converted to within-year ranks among the 79 countries (1 = best), so
+D and R are computed exactly as in the paper.  Audited corrections and
+gap fills are listed in \code{data-raw/cdr_corrections.csv} (South Korea's
+2017-2024 population and capitalization; 2021-2024 capitalization gaps
+filled from exchange / CEIC sources, see \code{capitalization_source}).
+
+\strong{Caveats} (also in \code{attr(indicators, "notes")}):
+\itemize{
+\item In the 1995-2016 workbooks only GDP varies; every other input is the
+2014 value (\code{carried_from_2014}).
+\item GDP for 2003 equals 2004, and 2011 equals 2012, in the source files.
+\item The GDP vintage changes between the 2016 and 2017 workbooks.
+\item Natural-resource rents (\% of GDP) are the 2014 values in every year.
+}
 }
 \keyword{datasets}

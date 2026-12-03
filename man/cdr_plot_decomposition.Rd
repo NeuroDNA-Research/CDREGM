@@ -23,8 +23,10 @@ For each country, a stacked bar of the additive growth contributions
 \verb{b_N N}, from the fitted \code{\link[=cdr_ols]{cdr_ols()}} model.  Requires \strong{ggplot2}.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("ggplot2", quietly = TRUE)) {
   cdr_plot_decomposition()
+}
 }
 
 }

@@ -16,9 +16,11 @@
 #' Koenker, R. (2005). *Quantile Regression*. Cambridge University Press.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("quantreg", quietly = TRUE)) {
 #'   m <- cdr_quantile()
 #'   m$coefficients
+#' }
 #' }
 #'
 #' @export

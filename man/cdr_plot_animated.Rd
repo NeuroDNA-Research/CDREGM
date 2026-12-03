@@ -25,9 +25,11 @@ the plane of two standardized CDR variables, sized by GDP and coloured
 by the fitted growth rate.  Requires \strong{ggplot2} and \strong{gganimate}.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("gganimate", quietly = TRUE)) {
   anim <- cdr_plot_animated()
   gganimate::animate(anim, nframes = 40)
+}
 }
 
 }

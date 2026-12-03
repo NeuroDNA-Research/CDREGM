@@ -1,19 +1,22 @@
-# Downloads the country indicator panel and saves it as data/indicators.rda.
-# Run this script manually to refresh the bundled dataset:
+# Downloads a live CDR panel (World Bank WDI/WGI + V-Dem) in the paper
+# format of the bundled `indicators` dataset, for sensitivity analysis.
+#
 #   source("data-raw/fetch_indicators.R")
 #
-# Requires: wbstats, vdemdata (see data-raw/indicator_sources.R for details)
+# NOTE: the bundled data/indicators.rda is built from the yearly CDR
+# workbooks by data-raw/cdr_workbooks.R.  This script does NOT overwrite it;
+# it writes data-raw/indicators_live.rds.  The live sources substitute
+# modern constructs (V-Dem, WGI Control of Corruption, WDI constant-PPP GDP)
+# for the workbook ones, so values differ even though types/calculations
+# match.
+#
+# Requires: wbstats, vdemdata (see data-raw/indicator_sources.R)
 
 pkgload::load_all()
 
-message("Fetching indicators for CDR countries (2019-", format(Sys.Date(), "%Y"), ")...")
+live <- cdr_historical_panel(start_year = 1996, refresh = TRUE)
 
-indicators <- get_country_indicators()   # all 79 countries, last 5 years
-
-message("Downloaded ", nrow(indicators), " rows x ", ncol(indicators), " columns.")
-message("Years: ", paste(sort(unique(indicators$year)), collapse = ", "))
-message("Countries: ", length(unique(indicators$iso2c)))
-message("Source: ", paste(names(attr(indicators, "sources")), collapse = ", "))
-
-save(indicators, file = "data/indicators.rda", compress = "xz")
-message("Saved to data/indicators.rda")
+message("Downloaded ", nrow(live), " rows x ", ncol(live), " columns; years ",
+        paste(range(live$year), collapse = "-"))
+saveRDS(live, "data-raw/indicators_live.rds")
+message("Saved to data-raw/indicators_live.rds")

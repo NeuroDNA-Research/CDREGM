@@ -1,39 +1,48 @@
-#' Fetch Country-Level Economic and Governance Indicators
+#' Fetch Country-Level CDR Indicators in the Paper Format
 #'
-#' Retrieves GDP, stock market capitalisation, democracy index, corruption
-#' index, and population from live web sources (World Bank WDI/WGI and V-Dem).
-#' Missing values are left as `NA`; no back-filling is performed.
+#' Retrieves real GDP per capita (PPP), stock market capitalisation,
+#' democracy, corruption, natural-resource rents and population from live
+#' web sources (World Bank WDI/WGI and V-Dem) and returns them in the same
+#' format as the bundled [indicators] dataset: US-dollar capitalization and
+#' per-capita derivatives, and democracy / corruption as within-year ranks
+#' (1 = best) among the requested countries.  Missing values are left as
+#' `NA`; no back-filling is performed.
+#'
+#' The live sources are modern substitutes for the constructs used in the
+#' published CDR workbooks (V-Dem for the Democracy Ranking / EIU index,
+#' WGI Control of Corruption for the TI CPI), so a live panel is comparable
+#' in *type and calculation* to [indicators] but not identical in values.
 #'
 #' @param countries Character vector of ISO 2-letter country codes.
 #'   `NULL` (default) uses the 79 countries in the built-in [countries] dataset.
+#'   Ranks are computed within this set.
 #' @param year Integer.  Reference year to retrieve.  `NULL` (default) returns
-#'   a panel covering the five most recently available years for each
-#'   indicator.
+#'   a panel covering the five most recently available years.
 #' @param indicators Character vector selecting which indicators to fetch.
 #'   Any subset of `c("gdp", "capitalization", "democracy", "corruption",
-#'   "population")`.  Defaults to all five.
+#'   "natural_resources", "population")`.  Defaults to all six.  Population
+#'   and GDP are fetched automatically when a requested per-capita column
+#'   needs them.
 #'
-#' @return A `data.frame` with columns `iso2c`, `year`, and one column per
-#'   requested indicator.  Missing observations are `NA`.  The data frame
-#'   carries a `sources` attribute — a named character vector documenting the
-#'   origin of each indicator column.
+#' @return A `data.frame` with columns `iso2c`, `year` and the paper-format
+#'   columns for the requested indicators (`gdp_pc`, `gdp`, `capitalization`,
+#'   `capitalization_pc`, `democracy_rank`, `corruption_rank`,
+#'   `natural_resources`, `natural_resources_pc`, `population`).  It carries a
+#'   `sources` attribute documenting the origin of each column.
 #'
 #' @section Data sources:
 #' \describe{
-#'   \item{gdp}{World Bank WDI indicator \code{NY.GDP.MKTP.CD} — GDP,
-#'     current US dollars. Retrieved via \pkg{wbstats}.}
-#'   \item{capitalization}{World Bank WDI indicator \code{CM.MKT.LCAP.GD.ZS}
-#'     — market capitalisation of listed domestic companies as \% of GDP.
-#'     Retrieved via \pkg{wbstats}.  Missing values are left as \code{NA}.}
-#'   \item{democracy}{V-Dem electoral democracy index \code{v2x_polyarchy}
-#'     (0 = least democratic, 1 = most democratic).  Retrieved via the
-#'     \pkg{vdemdata} package (install from GitHub:
-#'     \code{remotes::install_github("vdeminstitute/vdemdata")}).}
-#'   \item{corruption}{World Bank WGI indicator \code{GOV_WGI_CC.EST} — Control
-#'     of Corruption governance estimate (–2.5 to +2.5; higher = less corrupt).
-#'     Retrieved via \pkg{wbstats}.}
-#'   \item{population}{World Bank WDI indicator \code{SP.POP.TOTL} — total
-#'     population.  Retrieved via \pkg{wbstats}.}
+#'   \item{gdp_pc}{World Bank WDI \code{NY.GDP.PCAP.PP.KD} -- GDP per capita,
+#'     PPP, constant international dollars.}
+#'   \item{capitalization}{World Bank WDI \code{CM.MKT.LCAP.CD} -- market
+#'     capitalisation of listed domestic companies, current US dollars.}
+#'   \item{democracy_rank}{Rank of the V-Dem electoral democracy index
+#'     \code{v2x_polyarchy} (requires \pkg{vdemdata}).}
+#'   \item{corruption_rank}{Rank of the World Bank WGI Control of Corruption
+#'     estimate \code{GOV_WGI_CC.EST}.}
+#'   \item{natural_resources}{World Bank WDI \code{NY.GDP.TOTL.RT.ZS} -- total
+#'     natural resource rents, percent of GDP.}
+#'   \item{population}{World Bank WDI \code{SP.POP.TOTL}.}
 #' }
 #'
 #' @references
@@ -48,112 +57,125 @@
 #' \url{https://www.v-dem.net/}
 #'
 #' @examples
-#' \dontrun{
-#' # Single year, three countries
-#' d <- get_country_indicators(countries = c("US", "DE", "BR"), year = 2022)
-#' str(d)
-#' attr(d, "sources")
+#' if (interactive()) {
+#'   # Single year, three countries (ranks are 1..3 within this set)
+#'   d <- get_country_indicators(countries = c("US", "DE", "BR"), year = 2022)
+#'   str(d)
+#'   attr(d, "sources")
 #'
-#' # Last-5-years panel for the default CDR country set
-#' panel <- get_country_indicators()
-#' table(panel$year)
+#'   # Last-5-years panel for the default CDR country set
+#'   panel <- get_country_indicators()
+#'   table(panel$year)
 #' }
 #'
 #' @export
 get_country_indicators <- function(
     countries  = NULL,
     year       = NULL,
-    indicators = c("gdp", "capitalization", "democracy", "corruption", "population")
+    indicators = c("gdp", "capitalization", "democracy", "corruption",
+                   "natural_resources", "population")
 ) {
   indicators <- match.arg(
     indicators,
-    choices    = c("gdp", "capitalization", "democracy", "corruption", "population"),
+    choices    = c("gdp", "capitalization", "democracy", "corruption",
+                   "natural_resources", "population"),
     several.ok = TRUE
   )
+  countries <- .cdr_codes(countries)
 
-  if (is.null(countries)) {
-    countries <- CDREGM::countries$code
-    # Namibia's ISO2 code "NA" is stored as R's NA in the countries dataset
-    countries[is.na(countries)] <- "NA"
-  }
-  countries <- unique(as.character(countries))
-
-  # Determine year window
-  current_yr  <- as.integer(format(Sys.Date(), "%Y"))
+  current_yr <- as.integer(format(Sys.Date(), "%Y"))
   if (is.null(year)) {
     start_yr <- current_yr - 6L   # extra buffer for lag-prone indicators
     end_yr   <- current_yr
-    single   <- FALSE
   } else {
-    year   <- as.integer(year)
-    start_yr <- year - 5L
+    year     <- as.integer(year)
+    start_yr <- year
     end_yr   <- year
-    single   <- TRUE
   }
 
-  # --- World Bank indicators ------------------------------------------------
-  wb_map <- c(
-    gdp            = "NY.GDP.MKTP.CD",
-    capitalization = "CM.MKT.LCAP.GD.ZS",
-    corruption     = "GOV_WGI_CC.EST",
-    population     = "SP.POP.TOTL"
-  )
-  wb_needed <- wb_map[intersect(names(wb_map), indicators)]
+  result <- .fetch_cdr_panel(countries, start_yr, end_yr, indicators)
 
-  wb_df <- NULL
-  if (length(wb_needed) > 0L) {
-    wb_df <- .fetch_wb_indicators(
-      countries  = countries,
-      codes      = wb_needed,
-      start_yr   = start_yr,
-      end_yr     = end_yr
-    )
+  if (is.null(year)) {
+    # Keep the five most recent years with any observed data
+    vals <- result[setdiff(names(result), c("iso2c", "year"))]
+    yrs  <- sort(unique(result$year[rowSums(!is.na(vals)) > 0]),
+                 decreasing = TRUE)
+    result <- result[result$year %in% utils::head(yrs, 5L), , drop = FALSE]
+    rownames(result) <- NULL
   }
-
-  # --- V-Dem democracy ------------------------------------------------------
-  vdem_df <- NULL
-  if ("democracy" %in% indicators) {
-    vdem_df <- .fetch_vdem_democracy(
-      countries = countries,
-      start_yr  = start_yr,
-      end_yr    = end_yr
-    )
-  }
-
-  # --- Merge ----------------------------------------------------------------
-  if (!is.null(wb_df) && !is.null(vdem_df)) {
-    result <- merge(wb_df, vdem_df, by = c("iso2c", "year"), all = TRUE)
-  } else if (!is.null(wb_df)) {
-    result <- wb_df
-  } else {
-    result <- vdem_df
-  }
-
-  # Filter to the 79 CDR countries (iso2c match)
-  result <- result[result$iso2c %in% countries, , drop = FALSE]
-
-  # --- Single-year slice ----------------------------------------------------
-  if (single) {
-    result <- result[result$year == year, , drop = FALSE]
-  } else {
-    # Keep last 5 complete years
-    available_yrs <- sort(unique(result$year), decreasing = TRUE)
-    keep_yrs      <- available_yrs[seq_len(min(5L, length(available_yrs)))]
-    result        <- result[result$year %in% keep_yrs, , drop = FALSE]
-  }
-
-  result <- result[order(result$iso2c, result$year), , drop = FALSE]
-  rownames(result) <- NULL
-
-  # Reorder columns: id cols first, then requested indicators
-  id_cols  <- c("iso2c", "year")
-  ind_cols <- indicators[indicators %in% names(result)]
-  col_order <- c(id_cols, ind_cols)
-  col_order <- col_order[col_order %in% names(result)]
-  result    <- result[, col_order, drop = FALSE]
-
-  attr(result, "sources") <- .indicator_sources()[indicators]
   result
+}
+
+# Resolve a country-code argument (NULL = the CDR set; Namibia is "NA").
+.cdr_codes <- function(codes) {
+  if (is.null(codes)) codes <- CDREGM::countries$code
+  codes <- as.character(codes)
+  codes[is.na(codes)] <- "NA"
+  unique(codes)
+}
+
+# Fetch the live sources for `countries` x `start_yr:end_yr` and return the
+# paper-format columns implied by `indicators`.
+.fetch_cdr_panel <- function(countries, start_yr, end_yr,
+                             indicators = c("gdp", "capitalization",
+                                            "democracy", "corruption",
+                                            "natural_resources",
+                                            "population")) {
+  out_cols <- list(
+    gdp               = c("gdp_pc", "gdp"),
+    capitalization    = c("capitalization", "capitalization_pc"),
+    democracy         = "democracy_rank",
+    corruption        = "corruption_rank",
+    natural_resources = c("natural_resources", "natural_resources_pc"),
+    population        = "population"
+  )
+  need_wb <- unique(c(
+    if (any(c("gdp", "natural_resources") %in% indicators)) "gdp_pc",
+    if ("capitalization" %in% indicators) "capitalization",
+    if ("corruption" %in% indicators) "corruption_score",
+    if ("natural_resources" %in% indicators) "natural_resources",
+    if (any(c("gdp", "capitalization", "population") %in% indicators))
+      "population"
+  ))
+  wb_map <- c(
+    gdp_pc            = "NY.GDP.PCAP.PP.KD",
+    capitalization    = "CM.MKT.LCAP.CD",
+    corruption_score  = "GOV_WGI_CC.EST",
+    natural_resources = "NY.GDP.TOTL.RT.ZS",
+    population        = "SP.POP.TOTL"
+  )[need_wb]
+
+  res <- NULL
+  if (length(wb_map) > 0L) {
+    res <- .fetch_wb_indicators(countries, wb_map, start_yr, end_yr)
+    res <- res[, intersect(c("iso2c", "year", names(wb_map)), names(res)),
+               drop = FALSE]
+  }
+  if ("democracy" %in% indicators) {
+    vd <- .fetch_vdem_democracy(countries, start_yr, end_yr)
+    if (!is.null(vd)) {
+      names(vd)[names(vd) == "democracy"] <- "democracy_score"
+      res <- if (is.null(res)) vd else
+        merge(res, vd, by = c("iso2c", "year"), all = TRUE)
+    }
+  }
+  res <- res[res$iso2c %in% countries & res$year >= start_yr &
+               res$year <= end_yr, , drop = FALSE]
+
+  for (nm in c("gdp_pc", "capitalization", "natural_resources", "population"))
+    if (!nm %in% names(res)) res[[nm]] <- NA_real_
+  res <- .cdr_derive(res)
+  if ("democracy_score" %in% names(res))
+    res$democracy_rank <- .rank_by_year(res$democracy_score, res$year)
+  if ("corruption_score" %in% names(res))
+    res$corruption_rank <- .rank_by_year(res$corruption_score, res$year)
+
+  cols <- intersect(unlist(out_cols[indicators]), names(res))
+  res  <- res[order(res$iso2c, res$year), c("iso2c", "year", cols),
+              drop = FALSE]
+  rownames(res) <- NULL
+  attr(res, "sources") <- .indicator_sources()[cols]
+  res
 }
 
 # ---------------------------------------------------------------------------
@@ -228,14 +250,19 @@ get_country_indicators <- function(
 
 .indicator_sources <- function() {
   c(
-    gdp =
-      "World Bank WDI NY.GDP.MKTP.CD (GDP, current USD) via wbstats",
+    gdp_pc =
+      "World Bank WDI NY.GDP.PCAP.PP.KD (GDP per capita, PPP, constant intl $) via wbstats",
+    gdp = "Derived: gdp_pc x population",
     capitalization =
-      "World Bank WDI CM.MKT.LCAP.GD.ZS (market cap % of GDP) via wbstats; missing values are NA",
-    democracy =
-      "V-Dem v2x_polyarchy (electoral democracy index, 0-1) via vdemdata package",
-    corruption =
-      "World Bank WGI GOV_WGI_CC.EST (Control of Corruption, -2.5 to +2.5) via wbstats",
+      "World Bank WDI CM.MKT.LCAP.CD (market cap of listed domestic companies, current US$) via wbstats; missing values are NA",
+    capitalization_pc = "Derived: capitalization / population",
+    democracy_rank =
+      "Within-year rank (1 = most democratic) of V-Dem v2x_polyarchy via vdemdata",
+    corruption_rank =
+      "Within-year rank (1 = least corrupt) of World Bank WGI GOV_WGI_CC.EST via wbstats",
+    natural_resources =
+      "World Bank WDI NY.GDP.TOTL.RT.ZS (total natural resource rents, % of GDP) via wbstats",
+    natural_resources_pc = "Derived: natural_resources x gdp_pc / 100",
     population =
       "World Bank WDI SP.POP.TOTL (total population) via wbstats"
   )

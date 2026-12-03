@@ -16,7 +16,7 @@
 #' @return The path to the rendered file, invisibly.
 #'
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'   cdr_country_report("US")
 #' }
 #'

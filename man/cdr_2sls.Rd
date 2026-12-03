@@ -16,8 +16,8 @@ A list of class \code{"cdr_2sls"} with components:
 \item{fit}{The \code{ivreg} object (second stage).}
 \item{first_stage}{\code{\link[stats:lm]{stats::lm()}} for the first stage (C_std on instruments).}
 \item{entrepreneurship_fraction}{Approximate share of fitted growth
-attributable to the CDR institutional block (target ≈ 0.85).}
-\item{capital_fraction}{Approximate share attributable to N (target ≈ 0.15).}
+attributable to the CDR institutional block (target approx. 0.85).}
+\item{capital_fraction}{Approximate share attributable to N (target approx. 0.15).}
 \item{data}{The cross-section data frame used for fitting.}
 }
 }
@@ -28,9 +28,11 @@ between institutions and growth.  The interaction C·D·R is instrumented
 by L·D·R.  Requires the \strong{AER} package.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("AER", quietly = TRUE)) {
   m <- cdr_2sls()
   print(m)
+}
 }
 
 }

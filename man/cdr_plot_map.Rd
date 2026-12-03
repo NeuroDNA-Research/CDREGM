@@ -33,8 +33,10 @@ standardized components, or the fitted growth rate.  Requires
 \strong{ggplot2} and \strong{maps}.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("maps", quietly = TRUE)) {
   cdr_plot_map(fill = "R_std")
+}
 }
 
 }

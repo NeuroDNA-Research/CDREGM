@@ -15,8 +15,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 **CDREGM** implements the *Capitalism, Democracy, and Rule of Law* (CDR)
 growth model of Ridley and co-authors. Three standardized institutional
-variables --- capitalism `C` (market capitalization), democracy `D`
-(V-Dem electoral democracy), and rule of law `R` (control of corruption)
+variables --- capitalism `C` (market capitalization per capita),
+democracy `D` (democracy rank), and rule of law `R` (corruption rank)
 --- together with natural resources `N` and, as an instrument, absolute
 latitude `L`, explain cross-country differences in growth. The model
 carries an interaction term `C * D * R` whose negative coefficient is
@@ -29,8 +29,13 @@ library(CDREGM)
 
 ## Building the panel
 
-`cdr_build_panel()` merges the bundled `indicators` and `countries`
-datasets and adds the min-max standardized columns used throughout.
+The bundled `indicators` dataset is a 79-country panel for 1995--2024
+built from the yearly CDR workbooks, harmonised to the definitions of the
+published 2014 model. `cdr_build_panel()` merges it with `countries` and
+standardizes each year as its own cross-section, as in the paper:
+`C` is the min-max of capitalization per capita, `D` and `R` are
+`(max - rank) / (max - min)` of the democracy and corruption ranks, and
+`N` is the min-max of natural-resource rents per capita.
 
 ```{r panel}
 panel <- cdr_build_panel()

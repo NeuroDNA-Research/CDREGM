@@ -14,24 +14,27 @@ A data frame extending \link{indicators} with additional columns:
 \describe{
 \item{country}{Country name (from \link{countries})}
 \item{latitude}{Decimal-degree latitude (from \link{countries})}
-\item{natural_resources}{Natural resource rents \% of GDP}
-\item{C_std}{Standardized capitalism proxy (capitalization), [0, 1]}
-\item{D_std}{Standardized democracy index, [0, 1]}
-\item{R_std}{Standardized rule-of-law proxy (corruption), [0, 1]}
-\item{N_std}{Standardized natural resources, [0, 1]}
-\item{L_std}{Standardized absolute latitude, [0, 1]}
+\item{C_std}{Capitalism: within-year min-max of
+\code{capitalization_pc}, [0, 1]}
+\item{D_std}{Democracy: within-year
+\code{(max - democracy_rank) / (max - min)}, [0, 1]}
+\item{R_std}{Rule of law: within-year
+\code{(max - corruption_rank) / (max - min)}, [0, 1]}
+\item{N_std}{Natural resources: within-year min-max of
+\code{natural_resources_pc}, [0, 1]}
+\item{L_std}{Min-max of absolute latitude, [0, 1]}
 \item{CDR}{Interaction term C_std * D_std * R_std}
 }
 }
 \description{
 Merges the \link{indicators} and \link{countries} datasets on ISO-2 country code
-and adds min-max standardized columns for each CDR variable plus the
-C·D·R interaction column used in all regression models.
+and adds the standardized CDR variables exactly as in the published
+CDR workbooks: each year is standardized as its own cross-section.
 }
 \examples{
 panel <- cdr_build_panel()
 head(panel[, c("iso2c", "year", "C_std", "D_std", "R_std", "CDR")])
 
-panel_2023 <- cdr_build_panel(year = 2023)
+panel_2014 <- cdr_build_panel(year = 2014)   # the published model's year
 
 }

@@ -17,3 +17,10 @@
 ^\.vscode$
 ^CDREGM\.Rcheck$
 ^CDREGM_.*\.tar\.gz$
+^sources$
+^outputs$
+^CDR historic data for 79 countries 1995-2016\.zip$
+^Capitalization_missing_values\.xlsx$
+^notes\.pdf$
+^peerj-reviewing-.*\.pdf$
+^README\.Rmd$

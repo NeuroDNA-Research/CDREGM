@@ -1,9 +1,8 @@
 ## Script to prepare the countries dataset for the package.
 ## Latitudes sourced from: https://worldpopulationreview.com/country-rankings/latitude-by-country
 ## Country names and ISO-2 codes sourced from datasets/CDR.csv (raw source file).
-## natural_resources / natural_resources_year sourced from the indicators dataset.
-
-load("data/indicators.rda")
+## Natural-resource rents are time-varying inputs and live in `indicators`
+## (built by data-raw/cdr_workbooks.R), not here.
 
 raw <- read.csv("datasets/CDR.csv", stringsAsFactors = FALSE, na.strings = "")
 raw$code[raw$Country == "Namibia" & is.na(raw$code)] <- "NA"
@@ -122,21 +121,6 @@ countries <- data.frame(
   stringsAsFactors = FALSE,
   row.names = NULL
 )
-
-# natural_resources is constant across years per country — take first non-NA row
-nr_per_country <- do.call(rbind, lapply(split(indicators, indicators$iso2c), function(d) {
-  i <- which(!is.na(d$natural_resources))
-  if (length(i) == 0L)
-    data.frame(iso2c = d$iso2c[1L], natural_resources = NA_real_,
-               natural_resources_year = NA_integer_, stringsAsFactors = FALSE)
-  else
-    data.frame(iso2c = d$iso2c[i[1L]], natural_resources = d$natural_resources[i[1L]],
-               natural_resources_year = d$natural_resources_year[i[1L]],
-               stringsAsFactors = FALSE)
-}))
-rownames(nr_per_country) <- NULL
-
-countries <- merge(countries, nr_per_country, by.x = "code", by.y = "iso2c", all.x = TRUE)
 
 countries <- countries[order(countries$country), ]
 rownames(countries) <- NULL

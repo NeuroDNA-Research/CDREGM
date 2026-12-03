@@ -30,9 +30,11 @@ distribution, revealing whether the institutional effects differ for
 slow- versus fast-growing countries.  Requires \strong{quantreg}.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("quantreg", quietly = TRUE)) {
   m <- cdr_quantile()
   m$coefficients
+}
 }
 
 }

@@ -4,17 +4,22 @@ First release.
 
 ## Data
 
-* `indicators` --- annual panel of GDP, market capitalization, V-Dem
-  electoral democracy, WGI control of corruption, and population for the
-  79 CDR countries.
-* `countries` --- ISO-2 codes, names, latitude, and natural-resource
-  rents.
+* `indicators` --- one unified 1995-2024 panel (79 countries x 30 years)
+  of the CDR model inputs, built from the yearly CDR workbooks by
+  `data-raw/cdr_workbooks.R` and harmonised to the published 2014 model:
+  real PPP GDP per capita, US-dollar market capitalization (and per
+  capita), within-year democracy and corruption ranks (1 = best),
+  natural-resource rents (and per capita), and population.  The 2014
+  slice reproduces the published workbook and coefficients.  Audited
+  corrections are in `data-raw/cdr_corrections.csv`.
+* `countries` --- ISO-2 codes, names, and latitude.
 * `flag_path()` and bundled PNG flags for all 79 countries.
 
 ## Core modelling
 
 * `cdr_build_panel()`, `cdr_standardize()` --- assemble and standardize
-  the modelling panel.
+  the modelling panel; each year is standardized as its own
+  cross-section, as in the published workbooks.
 * `cdr_ols()`, `cdr_2sls()`, `cdr_index()` --- the CDRN OLS model, the
   latitude-instrumented 2SLS model, and the composite CDR index.
 * `cdr_endogenous_rate()` --- the parametric expected growth rate, the

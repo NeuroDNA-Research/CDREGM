@@ -1,0 +1,16 @@
+year <- if (!is.null(meta$Date)) sub("-.*", "", meta$Date) else format(Sys.Date(), "%Y")
+
+bibentry(
+  bibtype = "Manual",
+  title   = "{CDREGM}: Capitalism, Democracy and Rule of Law Economic Growth Models",
+  author  = c(person("Cesar", "Garcia"), person("Felipe", "Llaugel")),
+  year    = year,
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/NeuroDNA-Research/CDREGM",
+  textVersion = paste0(
+    "Garcia, C. and Llaugel, F. (", year, "). ",
+    "CDREGM: Capitalism, Democracy and Rule of Law Economic Growth Models. ",
+    "R package version ", meta$Version, ". ",
+    "https://github.com/NeuroDNA-Research/CDREGM"
+  )
+)

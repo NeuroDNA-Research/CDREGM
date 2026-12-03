@@ -12,8 +12,10 @@
 #' @return A `ggplot` object.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   cdr_plot_scatter(x = "R_std")
+#' }
 #' }
 #'
 #' @export
@@ -64,8 +66,10 @@ cdr_plot_scatter <- function(data = NULL, x = "C_std", label_n = 5L) {
 #' @return A `ggplot` object.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   cdr_plot_decomposition()
+#' }
 #' }
 #'
 #' @export

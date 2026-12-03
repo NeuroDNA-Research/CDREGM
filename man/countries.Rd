@@ -5,24 +5,16 @@
 \alias{countries}
 \title{Country Reference Dataset}
 \format{
-A data frame with 79 rows and 5 variables:
+A data frame with 79 rows and 3 variables:
 \describe{
 \item{code}{ISO 2-letter country code (character)}
 \item{country}{Country name (character)}
 \item{latitude}{Latitude in decimal degrees; negative values indicate the
 Southern Hemisphere (numeric)}
-\item{natural_resources}{Total natural resources rents as \\% of GDP —
-World Bank WDI \code{NY.GDP.TOTL.RT.ZS}; back-filled from nearest prior
-year when the reference year is unavailable (numeric)}
-\item{natural_resources_year}{Actual observation year for
-\code{natural_resources} when back-filled (integer)}
 }
 }
 \source{
 Latitudes: \url{https://worldpopulationreview.com/country-rankings/latitude-by-country}
-
-Natural resources: World Bank WDI
-\url{https://databank.worldbank.org/source/world-development-indicators}
 }
 \usage{
 countries

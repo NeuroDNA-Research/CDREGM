@@ -1,29 +1,60 @@
-#' Country Indicator Panel Dataset
+#' CDR Country Indicator Panel, 1995-2024
 #'
-#' Annual panel of economic and governance indicators for the 79 CDR countries,
-#' covering 2021–2025.  Downloaded from the World Bank WDI/WGI APIs and the
-#' V-Dem project; see `attr(indicators, "sources")` for full provenance.
-#' Missing values are `NA`; no back-filling is applied.
-#' Refresh with `source("data-raw/fetch_indicators.R")`.
+#' Annual panel of the raw CDR model inputs for the 79 CDR countries,
+#' 1995-2024, in the format of the published 2014 CDR model (Ridley & Khan,
+#' 2018; Ridley & Llaugel, 2018).  Built by `data-raw/cdr_workbooks.R` from
+#' the yearly CDR workbooks (1995-2016 historic files and the 2017-2024
+#' files in `sources/`), harmonised so that every year uses the same data
+#' types and calculations as the 2014 model.  [cdr_build_panel()] turns it
+#' into the standardized C, D, R, N variables, year by year.
 #'
-#' @format A data frame with 395 rows and 7 variables:
+#' **Harmonisation.**  The 2017-2024 workbooks store governance *scores*
+#' (EIU Democracy Index, TI CPI) where the paper uses *ranks*; these are
+#' converted to within-year ranks among the 79 countries (1 = best), so
+#' D and R are computed exactly as in the paper.  Audited corrections and
+#' gap fills are listed in `data-raw/cdr_corrections.csv` (South Korea's
+#' 2017-2024 population and capitalization; 2021-2024 capitalization gaps
+#' filled from exchange / CEIC sources, see `capitalization_source`).
+#'
+#' **Caveats** (also in `attr(indicators, "notes")`):
+#' * In the 1995-2016 workbooks only GDP varies; every other input is the
+#'   2014 value (`carried_from_2014`).
+#' * GDP for 2003 equals 2004, and 2011 equals 2012, in the source files.
+#' * The GDP vintage changes between the 2016 and 2017 workbooks.
+#' * Natural-resource rents (% of GDP) are the 2014 values in every year.
+#'
+#' @format A data frame with 2370 rows (79 countries x 30 years) and 13
+#'   variables:
 #' \describe{
 #'   \item{iso2c}{ISO 2-letter country code (character)}
 #'   \item{year}{Reference year (integer)}
-#'   \item{gdp}{GDP, current USD — WB WDI `NY.GDP.MKTP.CD` (numeric)}
-#'   \item{capitalization}{Market capitalisation of listed companies as \% of GDP —
-#'     WB WDI `CM.MKT.LCAP.GD.ZS`; `NA` when unavailable (numeric)}
-#'   \item{democracy}{V-Dem electoral democracy index, 0–1 — `v2x_polyarchy` (numeric)}
-#'   \item{corruption}{WB WGI Control of Corruption estimate, –2.5 to +2.5 —
-#'     `GOV_WGI_CC.EST`; higher = less corrupt (numeric)}
-#'   \item{population}{Total population — WB WDI `SP.POP.TOTL` (numeric)}
+#'   \item{gdp_pc}{Real GDP per capita, PPP international dollars (numeric)}
+#'   \item{gdp}{Total PPP GDP, `gdp_pc * population` (numeric)}
+#'   \item{capitalization}{Market capitalization of listed domestic
+#'     companies, current US dollars; `NA` when unavailable (numeric)}
+#'   \item{capitalization_pc}{`capitalization / population` -- the C input
+#'     (numeric)}
+#'   \item{democracy_rank}{Democracy rank among the 79 countries in that
+#'     year, 1 = most democratic -- the D input (integer)}
+#'   \item{corruption_rank}{Corruption rank among the 79 countries in that
+#'     year, 1 = least corrupt -- the R input (integer)}
+#'   \item{natural_resources}{Total natural resource rents, \% of GDP
+#'     (numeric)}
+#'   \item{natural_resources_pc}{`natural_resources * gdp_pc / 100` -- the
+#'     N input (numeric)}
+#'   \item{population}{Total population (numeric)}
+#'   \item{capitalization_source}{`"workbook"`, `"wdi"` (World Bank fill) or
+#'     `"supplement"` (exchange / CEIC fill); `NA` when missing (character)}
+#'   \item{carried_from_2014}{`TRUE` when the non-GDP inputs are copies of
+#'     the 2014 values (logical)}
 #' }
 #' @source
+#' Yearly CDR workbooks (IMF WEO PPP GDP; World Bank WDI market
+#' capitalization and population; Democracy Ranking / EIU Democracy Index;
+#' Transparency International CPI; World Bank natural resource rents).
+#' See `attr(indicators, "sources")`.
+#'
 #' World Bank WDI: \url{https://databank.worldbank.org/source/world-development-indicators}
-#'
-#' World Bank WGI: \url{https://info.worldbank.org/governance/wgi/}
-#'
-#' V-Dem Dataset v14: \url{https://www.v-dem.net/}
 "indicators"
 
 #' Country Reference Dataset
@@ -32,23 +63,15 @@
 #' countries in the CDR research dataset.  Latitudes are sourced from
 #' \url{https://worldpopulationreview.com/country-rankings/latitude-by-country}.
 #'
-#' @format A data frame with 79 rows and 5 variables:
+#' @format A data frame with 79 rows and 3 variables:
 #' \describe{
 #'   \item{code}{ISO 2-letter country code (character)}
 #'   \item{country}{Country name (character)}
 #'   \item{latitude}{Latitude in decimal degrees; negative values indicate the
 #'     Southern Hemisphere (numeric)}
-#'   \item{natural_resources}{Total natural resources rents as \% of GDP —
-#'     World Bank WDI \code{NY.GDP.TOTL.RT.ZS}; back-filled from nearest prior
-#'     year when the reference year is unavailable (numeric)}
-#'   \item{natural_resources_year}{Actual observation year for
-#'     \code{natural_resources} when back-filled (integer)}
 #' }
 #' @source
 #' Latitudes: \url{https://worldpopulationreview.com/country-rankings/latitude-by-country}
-#'
-#' Natural resources: World Bank WDI
-#' \url{https://databank.worldbank.org/source/world-development-indicators}
 "countries"
 
 #' Get the file path to a country flag image

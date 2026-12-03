@@ -11,8 +11,8 @@
 #' (HAC standard errors via **sandwich** when the series is long enough,
 #' otherwise the OLS covariance).
 #'
-#' The bundled panel is only a few years long, far short of what the
-#' asymptotics assume; treat the result as a mechanical demonstration.
+#' The bundled panel (30 years, 79 countries) is still short of what the
+#' asymptotics assume; treat the result as indicative.
 #'
 #' @param data A panel from [cdr_build_panel()], or `NULL` to build it.
 #' @param variable Column to test: `"gdp_pc"` (default), or a standardized

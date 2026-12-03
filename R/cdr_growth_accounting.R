@@ -17,7 +17,7 @@
 #'   `total`), `total`, `g_from`, `g_to`, and the two years.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #'   cdr_growth_accounting("Poland", 2022, 2024)
 #' }
 #'

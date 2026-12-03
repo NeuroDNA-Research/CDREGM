@@ -14,9 +14,11 @@
 #'   `gganimate::animate()`.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("gganimate", quietly = TRUE)) {
 #'   anim <- cdr_plot_animated()
 #'   gganimate::animate(anim, nframes = 40)
+#' }
 #' }
 #'
 #' @export

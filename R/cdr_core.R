@@ -170,15 +170,17 @@ summary.cdr_ols <- function(object, ...) summary(object$fit)
 #'     \item{fit}{The `ivreg` object (second stage).}
 #'     \item{first_stage}{[stats::lm()] for the first stage (C_std on instruments).}
 #'     \item{entrepreneurship_fraction}{Approximate share of fitted growth
-#'       attributable to the CDR institutional block (target ≈ 0.85).}
-#'     \item{capital_fraction}{Approximate share attributable to N (target ≈ 0.15).}
+#'       attributable to the CDR institutional block (target approx. 0.85).}
+#'     \item{capital_fraction}{Approximate share attributable to N (target approx. 0.15).}
 #'     \item{data}{The cross-section data frame used for fitting.}
 #'   }
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("AER", quietly = TRUE)) {
 #'   m <- cdr_2sls()
 #'   print(m)
+#' }
 #' }
 #'
 #' @export

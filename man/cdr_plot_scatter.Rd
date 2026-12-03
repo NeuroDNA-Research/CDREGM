@@ -23,8 +23,10 @@ variable (or the CDR index), with an OLS fit line and the largest
 absolute residuals labelled.  Requires \strong{ggplot2}.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("ggplot2", quietly = TRUE)) {
   cdr_plot_scatter(x = "R_std")
+}
 }
 
 }

@@ -9,7 +9,7 @@
 #' @return Invisibly `NULL`; called for the side effect of running the app.
 #'
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'   cdr_explorer()
 #' }
 #'

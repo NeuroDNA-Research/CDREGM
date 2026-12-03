@@ -16,39 +16,44 @@ cdr_add_country(
 \item{code}{ISO-2 code of the new country.}
 
 \item{indicators_row}{A data frame of indicator rows for the new
-country with columns \code{iso2c}, \code{year}, \code{gdp}, \code{capitalization},
-\code{democracy}, \code{corruption}, \code{population}.}
+country with columns \code{iso2c}, \code{year}, \code{gdp_pc}, \code{capitalization}
+(current US$), \code{democracy_rank}, \code{corruption_rank},
+\code{natural_resources} (\\% of GDP) and \code{population}.  The derived columns
+(\code{gdp}, \code{capitalization_pc}, \code{natural_resources_pc}) are computed.}
 
 \item{country_row}{A one-row data frame with \code{code}, \code{country},
-\code{latitude}, \code{natural_resources} (and optionally
-\code{natural_resources_year}).  Required only when \code{code} is not already
-in \link{countries}.}
+\code{latitude}.  Required only when \code{code} is not already in \link{countries}.}
 
 \item{indicators, countries}{Base datasets to extend.  Default the
 bundled \link{indicators} and \link{countries}.}
 }
 \value{
 A list with \code{indicators}, \code{countries} (the extended data
-frames), \code{panel} (the rebuilt \code{\link[=cdr_build_panel]{cdr_build_panel()}} output), and
-\code{extrapolation} (named logical: which raw inputs are outside the
+frames), \code{panel} (the rebuilt standardized panel), and
+\code{extrapolation} (named logical: which inputs are outside the
 original sample range).
 }
 \description{
 Appends a new country's indicator observations (and, if it is not
-already in \link{countries}, its latitude and natural-resource metadata) to
-the bundled data, rebuilds the standardized panel, and warns when any
-of the new country's inputs fall outside the range of the original
-sample -- standardized scores for that country are then extrapolations.
+already in \link{countries}, its name and latitude) to the bundled data,
+rebuilds the standardized panel, and warns when any of the new
+country's inputs fall outside the range of the original sample --
+standardized scores for that country are then extrapolations.
+}
+\details{
+Inputs use the paper format of \link{indicators}.  \code{democracy_rank} and
+\code{corruption_rank} must be ranks on the same scale as the bundled data
+(1 = best); ranks of the existing countries are not recomputed.
 }
 \examples{
 new_rows <- data.frame(
-  iso2c = "SG", year = 2021:2022,
-  gdp = c(4.5e11, 4.9e11), capitalization = c(180, 175),
-  democracy = c(0.41, 0.42), corruption = c(2.1, 2.1),
-  population = c(5.45e6, 5.64e6))
-out <- cdr_add_country("SG", new_rows,
-  country_row = data.frame(code = "SG", country = "Singapore",
-                           latitude = 1.35, natural_resources = 0))
+  iso2c = "QA", year = 2023:2024,
+  gdp_pc = c(120000, 121000), capitalization = c(1.6e11, 1.5e11),
+  democracy_rank = c(70L, 70L), corruption_rank = c(25L, 25L),
+  natural_resources = c(20, 20), population = c(2.7e6, 2.7e6))
+out <- cdr_add_country("QA", new_rows,
+  country_row = data.frame(code = "QA", country = "Qatar",
+                           latitude = 25.3))
 out$extrapolation
 
 }

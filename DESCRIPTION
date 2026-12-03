@@ -51,7 +51,6 @@ Suggests:
     testthat (>= 3.0.0),
     vdemdata
 Config/testthat/edition: 3
-Additional_repositories: https://vdeminstitute.r-universe.dev
 VignetteBuilder: knitr
 URL: https://github.com/NeuroDNA-Research/CDREGM
 BugReports: https://github.com/NeuroDNA-Research/CDREGM/issues

@@ -35,7 +35,7 @@ report: CDR index and rank, peer group, growth gap, and the
 democratic-friction breakdown.  Requires \strong{rmarkdown} (and pandoc).
 }
 \examples{
-\dontrun{
+if (interactive()) {
   cdr_country_report("US")
 }
 

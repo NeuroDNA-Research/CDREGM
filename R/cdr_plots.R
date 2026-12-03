@@ -11,8 +11,10 @@
 #' @return A `plotly` htmlwidget.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("plotly", quietly = TRUE)) {
 #'   cdr_plot_3d()
+#' }
 #' }
 #'
 #' @export
@@ -47,9 +49,8 @@ cdr_plot_3d <- function(data = NULL, year = NULL) {
 #' coefficient with a 95% confidence interval, giving a visual check of the
 #' framework's time-invariance claim.  Requires **ggplot2**.
 #'
-#' The bundled [indicators] panel covers only a few recent years, so the
-#' path has correspondingly few points; the function works with whatever
-#' years contain a computable growth rate.
+#' The function works with whatever years of the bundled [indicators]
+#' panel (1995-2024) contain a computable growth rate.
 #'
 #' @param data A panel from [cdr_build_panel()], or `NULL` to build it.
 #' @param terms Coefficients to display.  Default all five model terms.
@@ -60,8 +61,10 @@ cdr_plot_3d <- function(data = NULL, year = NULL) {
 #'   `attr(, "estimates")`.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   cdr_plot_coefficient_path()
+#' }
 #' }
 #'
 #' @export

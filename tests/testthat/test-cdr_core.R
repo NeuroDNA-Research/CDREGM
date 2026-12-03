@@ -44,7 +44,7 @@ test_that("cdr_build_panel returns a data frame", {
 })
 
 test_that("cdr_build_panel has expected dimensions", {
-  expect_equal(nrow(panel), 395L)
+  expect_equal(nrow(panel), 79L * 30L)
   expect_true(ncol(panel) >= 16L)
 })
 

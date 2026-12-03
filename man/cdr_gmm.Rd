@@ -32,15 +32,18 @@ typically has a much lower \eqn{R^2}: the CDR variables enter through a
 multiplicative interaction, not additively in logs.
 }
 \details{
-The bundled \link{indicators} panel spans only a few years, so the GMM
-estimator has very little identifying variation and may fail; the
+In the bundled \link{indicators} panel the institutional inputs only vary
+over 2017-2024 (earlier years carry the 2014 values), so the GMM
+estimator has little identifying variation and may fail; the
 function returns \code{NULL} for \code{gmm} in that case and still reports the
 \eqn{R^2} contrast.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("plm", quietly = TRUE)) {
   m <- cdr_gmm()
   c(cdr = m$cdr_r2, solow = m$solow_r2)
+}
 }
 
 }

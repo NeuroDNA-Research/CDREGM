@@ -36,7 +36,7 @@ contribution over all 24 orderings) are used; they sum exactly to the
 total change.
 }
 \examples{
-\dontrun{
+\donttest{
   cdr_growth_accounting("Poland", 2022, 2024)
 }
 

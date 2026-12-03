@@ -64,11 +64,10 @@ test_that("cdr_merge_external needs a key or a name", {
 
 new_rows <- data.frame(
   iso2c = "ZZ", year = 2021:2022,
-  gdp = c(1e9, 1.1e9), capitalization = c(5, 6),
-  democracy = c(0.5, 0.5), corruption = c(0.1, 0.1),
-  population = c(1e6, 1e6))
-zz_meta <- data.frame(code = "ZZ", country = "Zedland",
-                      latitude = 10, natural_resources = 2)
+  gdp_pc = c(10000, 10500), capitalization = c(5e9, 6e9),
+  democracy_rank = c(40L, 40L), corruption_rank = c(40L, 41L),
+  natural_resources = c(2, 2), population = c(1e6, 1e6))
+zz_meta <- data.frame(code = "ZZ", country = "Zedland", latitude = 10)
 
 test_that("cdr_add_country extends both datasets and rebuilds the panel", {
   out <- cdr_add_country("ZZ", new_rows, country_row = zz_meta)
@@ -77,11 +76,14 @@ test_that("cdr_add_country extends both datasets and rebuilds the panel", {
   expect_equal(nrow(out$panel), nrow(indicators) + 2L)
   expect_true(all(c("C_std", "D_std", "R_std", "CDR") %in% names(out$panel)))
   expect_false(any(out$extrapolation))
+  zz <- out$indicators[out$indicators$iso2c == "ZZ", ]
+  expect_equal(zz$capitalization_pc, c(5000, 6000))
+  expect_equal(zz$gdp, zz$gdp_pc * zz$population)
 })
 
 test_that("cdr_add_country warns on out-of-sample inputs", {
   wild <- new_rows
-  wild$capitalization <- 5000
+  wild$capitalization <- 1e15
   expect_warning(cdr_add_country("ZZ", wild, country_row = zz_meta),
                  "extrapolation")
 })
@@ -107,7 +109,9 @@ test_that("cdr_historical_panel downloads when asked (network)", {
   skip_if_offline()
   d <- file.path(tempdir(), paste0("t6_", as.integer(runif(1, 1, 1e9)))); dir.create(d)
   hp <- cdr_historical_panel(2015, 2017, codes = c("US", "DE"), cache_dir = d)
-  expect_true(all(c("iso2c", "year", "gdp") %in% names(hp)))
+  expect_true(all(c("iso2c", "year", "gdp_pc", "capitalization_pc",
+                    "corruption_rank") %in% names(hp)))
+  expect_true(all(hp$corruption_rank %in% c(1L, 2L, NA)))
   expect_true(all(hp$year >= 2015 & hp$year <= 2017))
 })
 

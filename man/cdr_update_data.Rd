@@ -19,14 +19,16 @@ uses \code{\link[=get_country_indicators]{get_country_indicators()}}'s default (
 A list with \code{indicators} and \code{countries} data frames.
 }
 \description{
-Re-downloads the indicator panel (World Bank WDI/WGI and V-Dem) and the
-natural-resource-rent series, and reassembles the \link{indicators} and
-\link{countries} data frames.  Latitudes are static and carried over from the
-current \link{countries} dataset.  Intended for package maintenance -- run
-it, inspect the result, then save it into \verb{data-raw/}.
+Re-downloads the indicator panel from the live sources (World Bank
+WDI/WGI and V-Dem) in the paper format of \link{indicators}, and returns it
+with the (static) \link{countries} metadata.  Intended for package
+maintenance and sensitivity work -- the bundled \link{indicators} is built
+from the yearly CDR workbooks by \code{data-raw/cdr_workbooks.R}, and a live
+panel substitutes modern constructs for some inputs (see
+\code{\link[=get_country_indicators]{get_country_indicators()}}).
 }
 \examples{
-\dontrun{
+if (interactive()) {
   fresh <- cdr_update_data()
   str(fresh$indicators)
 }

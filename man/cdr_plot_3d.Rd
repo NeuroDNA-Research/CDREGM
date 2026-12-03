@@ -21,8 +21,10 @@ bubble size proportional to GDP and colour mapped to the fitted growth
 rate.  Requires the \strong{plotly} package.
 }
 \examples{
-\dontrun{
+\donttest{
+if (requireNamespace("plotly", quietly = TRUE)) {
   cdr_plot_3d()
+}
 }
 
 }

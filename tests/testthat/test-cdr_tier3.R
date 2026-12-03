@@ -21,10 +21,9 @@ test_that("fitted rate uses the 2SLS fit when AER is available", {
   expect_equal(r$source, "fitted")
 })
 
-test_that("fitted rate warns when the 2SLS is unstable on this sample", {
+test_that("fitted rate is plausible on the bundled 1995-2024 panel", {
   skip_if_not_installed("AER")
-  expect_warning(cdr_endogenous_rate(panel, coefficients = "fitted"),
-                 "unstable")
+  expect_no_warning(cdr_endogenous_rate(panel, coefficients = "fitted"))
 })
 
 test_that("fitted rate falls back to published without AER", {

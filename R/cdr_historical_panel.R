@@ -1,9 +1,10 @@
 #' Fetch a Long Historical CDR Indicator Panel
 #'
-#' Downloads annual GDP, market capitalization, democracy, corruption, and
-#' population for the CDR countries over a multi-year window and caches the
-#' result locally, so the time-invariance analyses can be run on a long
-#' series rather than the few years shipped in [indicators].
+#' Downloads annual GDP, market capitalization, democracy, corruption,
+#' natural-resource rents and population for the CDR countries over a
+#' multi-year window from the live sources used by
+#' [get_country_indicators()], in the same paper format as [indicators],
+#' and caches the result locally.
 #'
 #' @param start_year First year to fetch.  Default `2000`.
 #' @param end_year Last year.  `NULL` (default) uses the current year.
@@ -19,7 +20,7 @@
 #' @seealso [get_country_indicators()], [cdr_update_data()]
 #'
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'   hp <- cdr_historical_panel(1995)
 #'   table(hp$year)
 #' }
@@ -32,10 +33,7 @@ cdr_historical_panel <- function(start_year = 2000, end_year = NULL,
     stop("Package 'wbstats' is required.", call. = FALSE)
   start_year <- as.integer(start_year)
   end_year   <- as.integer(end_year %||% format(Sys.Date(), "%Y"))
-  if (is.null(codes)) {
-    codes <- CDREGM::countries$code
-    codes[is.na(codes)] <- "NA"
-  }
+  codes <- .cdr_codes(codes)
 
   cache <- file.path(cache_dir,
                      sprintf("cdr_historical_%d_%d.rds", start_year, end_year))
@@ -45,23 +43,7 @@ cdr_historical_panel <- function(start_year = 2000, end_year = NULL,
     return(out)
   }
 
-  wb <- .fetch_wb_indicators(
-    countries = codes,
-    codes     = c(gdp = "NY.GDP.MKTP.CD", capitalization = "CM.MKT.LCAP.GD.ZS",
-                  corruption = "GOV_WGI_CC.EST", population = "SP.POP.TOTL"),
-    start_yr  = start_year, end_yr = end_year)
-  vd <- .fetch_vdem_democracy(codes, start_year, end_year)
-
-  out <- if (!is.null(vd))
-    merge(wb, vd, by = c("iso2c", "year"), all = TRUE) else wb
-  out <- out[out$iso2c %in% codes, , drop = FALSE]
-  keep <- c("iso2c", "year", "gdp", "capitalization", "democracy",
-            "corruption", "population")
-  out <- out[, intersect(keep, names(out)), drop = FALSE]
-  out <- out[order(out$iso2c, out$year), , drop = FALSE]
-  rownames(out) <- NULL
-  attr(out, "sources") <- .indicator_sources()[
-    intersect(names(.indicator_sources()), names(out))]
+  out <- .fetch_cdr_panel(codes, start_year, end_year)
 
   dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
   saveRDS(out, cache)

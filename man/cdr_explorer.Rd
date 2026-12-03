@@ -18,7 +18,7 @@ scatter, the ranked CDR index, a country profile, and a counterfactual
 policy simulator.  Requires \strong{shiny}.
 }
 \examples{
-\dontrun{
+if (interactive()) {
   cdr_explorer()
 }
 

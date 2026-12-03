@@ -16,8 +16,10 @@
 #' @return A `ggplot` object.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("maps", quietly = TRUE)) {
 #'   cdr_plot_map(fill = "R_std")
+#' }
 #' }
 #'
 #' @export
