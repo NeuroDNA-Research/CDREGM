@@ -6,10 +6,7 @@
 #' between them, and cluster-robust (by country) standard errors for the
 #' preferred specification.
 #'
-#' Note: in the bundled [indicators] panel the non-GDP inputs for
-#' 1995-2016 are carried from 2014, so within-country variation in the
-#' institutional variables comes almost entirely from 2017-2024 and the
-#' fixed-effects estimates are correspondingly imprecise.
+#' See [indicators] for changes in source coverage and GDP vintage.
 #'
 #' @param data A panel from [cdr_build_panel()], or `NULL` to build it.
 #' @param index Length-2 character vector naming the individual and time

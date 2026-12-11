@@ -11,12 +11,11 @@ test_that("indicators is a balanced 79 x 1995-2024 panel", {
 
 test_that("governance inputs are within-year ranks 1..79 (1 = best)", {
   for (v in c("democracy_rank", "corruption_rank")) {
-    r <- tapply(indicators[[v]], indicators$year, range)
+    r <- tapply(indicators[[v]], indicators$year, range, na.rm = TRUE)
     expect_true(all(vapply(r, function(x) x[1] == 1L && x[2] <= 79L,
                            logical(1))), info = v)
   }
-  y14 <- indicators[indicators$year == 2014, ]
-  expect_equal(sort(y14$democracy_rank), 1:79)
+
 })
 
 test_that("derived columns follow the workbook formulas", {
@@ -26,19 +25,15 @@ test_that("derived columns follow the workbook formulas", {
   expect_equal(i$gdp, i$gdp_pc * i$population)
 })
 
-test_that("cdr_build_panel(2014) reproduces the published workbook", {
-  p <- cdr_build_panel(year = 2014)
-  ar <- p[p$iso2c == "AR", ]
-  us <- p[p$iso2c == "US", ]
-  # Values from '2014 CDR data - for 79 countries.xlsx', columns N, O, P, R
-  expect_equal(ar$C_std, 4.3615960216805303e-3, tolerance = 1e-12)
-  expect_equal(ar$D_std, 1 / 3, tolerance = 1e-12)
-  expect_equal(ar$R_std, 0.17948717948717949, tolerance = 1e-12)
-  expect_equal(ar$N_std, 3.4915350433976103e-2, tolerance = 1e-12)
-  expect_equal(us$C_std, 0.4449694084210909, tolerance = 1e-12)
-  expect_equal(us$D_std, 0.83333333333333337, tolerance = 1e-12)
-  expect_equal(us$R_std, 0.82051282051282048, tolerance = 1e-12)
-  expect_equal(us$CDR, 0.30425258695459206, tolerance = 1e-12)
+test_that("the historical series and retained workbook meet at 2016", {
+  i <- indicators
+  expect_identical(i$carried_from_2014, i$year == 2016L)
+  dom <- subset(i, iso2c == "DO" & year == 1997)
+  expect_equal(dom$population, 8174078)
+  expect_equal(dom$capitalization, 140000000)
+  expect_equal(sum(is.na(i$corruption_rank[i$year <= 2015])), 178)
+  expect_equal(sum(is.na(i$capitalization[i$year <= 2015])), 103)
+  expect_equal(nrow(subset(i, iso2c == "NA")), 30)
 })
 
 test_that("standardization is per year and D/R point the right way", {
@@ -49,7 +44,7 @@ test_that("standardization is per year and D/R point the right way", {
                            logical(1))), info = v)
   }
   expect_true(all(p$D_std[p$democracy_rank == 1L] == 1))
-  expect_true(all(p$R_std[p$corruption_rank == 1L] == 1))
+  expect_true(all(p$R_std[p$corruption_rank %in% 1L] == 1))
 })
 
 test_that("audited corrections are applied", {

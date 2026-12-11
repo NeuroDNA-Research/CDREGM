@@ -3,8 +3,8 @@
 #
 #   source("data-raw/fetch_indicators.R")
 #
-# NOTE: the bundled data/indicators.rda is built from the yearly CDR
-# workbooks by data-raw/cdr_workbooks.R.  This script does NOT overwrite it;
+# NOTE: the bundled data/indicators.rda is built from canonical
+# inputs by data-raw/cdr_workbooks.R.  This script does NOT overwrite it;
 # it writes data-raw/indicators_live.rds.  The live sources substitute
 # modern constructs (V-Dem, WGI Control of Corruption, WDI constant-PPP GDP)
 # for the workbook ones, so values differ even though types/calculations

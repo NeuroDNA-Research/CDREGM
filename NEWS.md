@@ -4,14 +4,9 @@ First release.
 
 ## Data
 
-* `indicators` --- one unified 1995-2024 panel (79 countries x 30 years)
-  of the CDR model inputs, built from the yearly CDR workbooks by
-  `data-raw/cdr_workbooks.R` and harmonised to the published 2014 model:
-  real PPP GDP per capita, US-dollar market capitalization (and per
-  capita), within-year democracy and corruption ranks (1 = best),
-  natural-resource rents (and per capita), and population.  The 2014
-  slice reproduces the published workbook and coefficients.  Audited
-  corrections are in `data-raw/cdr_corrections.csv`.
+* `indicators` combines reconstructed 1995–2015 observations with the audited
+  2016–2024 panel. The build reads `data-raw/indicator_inputs.csv` and applies
+  common annual ranking and per-capita calculations to all 2,370 rows.
 * `countries` --- ISO-2 codes, names, and latitude.
 * `flag_path()` and bundled PNG flags for all 79 countries.
 

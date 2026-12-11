@@ -33,10 +33,7 @@ between them, and cluster-robust (by country) standard errors for the
 preferred specification.
 }
 \details{
-Note: in the bundled \link{indicators} panel the non-GDP inputs for
-1995-2016 are carried from 2014, so within-country variation in the
-institutional variables comes almost entirely from 2017-2024 and the
-fixed-effects estimates are correspondingly imprecise.
+See \link{indicators} for changes in source coverage and GDP vintage.
 }
 \examples{
 \donttest{

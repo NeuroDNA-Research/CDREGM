@@ -25,48 +25,38 @@ year, 1 = least corrupt -- the R input (integer)}
 \item{natural_resources_pc}{\code{natural_resources * gdp_pc / 100} -- the
 N input (numeric)}
 \item{population}{Total population (numeric)}
-\item{capitalization_source}{\code{"workbook"}, \code{"wdi"} (World Bank fill) or
-\code{"supplement"} (exchange / CEIC fill); \code{NA} when missing (character)}
+\item{capitalization_source}{\code{"workbook"}, \code{"wdi"} (World Bank series) or
+\code{"supplement"} (exchange or other supplement); \code{NA} when missing (character)}
 \item{carried_from_2014}{\code{TRUE} when the non-GDP inputs are copies of
 the 2014 values (logical)}
 }
 }
 \source{
-Yearly CDR workbooks (IMF WEO PPP GDP; World Bank WDI market
-capitalization and population; Democracy Ranking / EIU Democracy Index;
-Transparency International CPI; World Bank natural resource rents).
-See \code{attr(indicators, "sources")}.
-
-World Bank WDI: \url{https://databank.worldbank.org/source/world-development-indicators}
+World Bank WDI and archive releases, Nasdaq Baltic, Vietnam STC and IMF,
+EIU, V-Dem, Transparency International, and the CDR workbooks with
+audited supplements. See \code{attr(indicators, "sources")} and
+\code{attr(indicators, "notes")}. The repository source guide is
+\code{data-raw/historical_sources.csv}.
 }
 \usage{
 indicators
 }
 \description{
-Annual panel of the raw CDR model inputs for the 79 CDR countries,
-1995-2024, in the format of the published 2014 CDR model (Ridley & Khan,
-2018; Ridley & Llaugel, 2018).  Built by \code{data-raw/cdr_workbooks.R} from
-the yearly CDR workbooks (1995-2016 historic files and the 2017-2024
-files in \verb{sources/}), harmonised so that every year uses the same data
-types and calculations as the 2014 model.  \code{\link[=cdr_build_panel]{cdr_build_panel()}} turns it
-into the standardized C, D, R, N variables, year by year.
+Annual inputs for 79 countries. The single source file
+\code{data-raw/indicator_inputs.csv} combines reconstructed 1995-2015
+observations with the previously audited 2016-2024 panel.
+\code{\link[=cdr_build_panel]{cdr_build_panel()}} standardizes each year's cross-section.
 }
 \details{
-\strong{Harmonisation.}  The 2017-2024 workbooks store governance \emph{scores}
-(EIU Democracy Index, TI CPI) where the paper uses \emph{ranks}; these are
-converted to within-year ranks among the 79 countries (1 = best), so
-D and R are computed exactly as in the paper.  Audited corrections and
-gap fills are listed in \code{data-raw/cdr_corrections.csv} (South Korea's
-2017-2024 population and capitalization; 2021-2024 capitalization gaps
-filled from exchange / CEIC sources, see \code{capitalization_source}).
+Historical democracy uses EIU in 2006, 2008, and 2010-2015, and V-Dem
+electoral democracy in other years. Historical corruption uses TI CPI.
+Each measure is ranked within year among available observations, with
+rank 1 best and ties receiving the minimum rank. Missing scores stay
+missing. CPI coverage varies and its methodology changed in 2012.
 
-\strong{Caveats} (also in \code{attr(indicators, "notes")}):
-\itemize{
-\item In the 1995-2016 workbooks only GDP varies; every other input is the
-2014 value (\code{carried_from_2014}).
-\item GDP for 2003 equals 2004, and 2011 equals 2012, in the source files.
-\item The GDP vintage changes between the 2016 and 2017 workbooks.
-\item Natural-resource rents (\% of GDP) are the 2014 values in every year.
-}
+Historical GDP uses constant 2021 international dollars. Workbook GDP
+begins in 2016 and its vintage changes in 2017. Growth across these
+boundaries mixes vintages. The 2016 non-GDP inputs repeat the original
+2014 workbook baseline. Resource rents retain that baseline in 2016-2024.
 }
 \keyword{datasets}

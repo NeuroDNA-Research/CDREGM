@@ -6,11 +6,7 @@
 #' typically has a much lower \eqn{R^2}: the CDR variables enter through a
 #' multiplicative interaction, not additively in logs.
 #'
-#' In the bundled [indicators] panel the institutional inputs only vary
-#' over 2017-2024 (earlier years carry the 2014 values), so the GMM
-#' estimator has little identifying variation and may fail; the
-#' function returns `NULL` for `gmm` in that case and still reports the
-#' \eqn{R^2} contrast.
+#' If the GMM fit fails, the function still reports the R-squared contrast.
 #'
 #' @param data A panel from [cdr_build_panel()], or `NULL` to build it.
 #' @param lag_g Number of lags of `g` to include as regressors.  Default

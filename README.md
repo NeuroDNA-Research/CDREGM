@@ -5,8 +5,8 @@ and Rule of Law (CDR)** economic growth model of Ridley and co-authors, in which
 three standardised institutional variables and their interaction explain
 cross-country differences in real per-capita income.
 
-The package ships the published structural coefficients, reproduces the
-published 79-country estimates from bundled data, and adds downstream
+The package ships the published structural coefficients, includes a
+79-country annual indicator panel, and adds downstream
 analyses: OLS and 2SLS estimation, the composite CDR index, the endogenous
 growth rate, bootstrap and robustness checks, panel and dynamic-panel models,
 quantile and Bayesian regression, spatial-dependence tests, counterfactual

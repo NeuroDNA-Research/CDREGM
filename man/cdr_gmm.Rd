@@ -32,11 +32,7 @@ typically has a much lower \eqn{R^2}: the CDR variables enter through a
 multiplicative interaction, not additively in logs.
 }
 \details{
-In the bundled \link{indicators} panel the institutional inputs only vary
-over 2017-2024 (earlier years carry the 2014 values), so the GMM
-estimator has little identifying variation and may fail; the
-function returns \code{NULL} for \code{gmm} in that case and still reports the
-\eqn{R^2} contrast.
+If the GMM fit fails, the function still reports the R-squared contrast.
 }
 \examples{
 \donttest{

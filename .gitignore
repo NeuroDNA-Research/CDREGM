@@ -9,7 +9,10 @@ inst/doc/
 research/
 datasets/
 TODO.md
-data-raw/
+data-raw/*
+!data-raw/indicator_inputs.csv
+!data-raw/historical_sources.csv
+!data-raw/cdr_workbooks.R
 paper/
 Generalized four-dimensional scientific cdr economic growth model.pdf
 CDREGM.Rcheck/

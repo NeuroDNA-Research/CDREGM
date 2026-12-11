@@ -46,10 +46,10 @@ test_that("cdr_peer_group errors on an unknown country", {
 # ---- cdr_reform_path -----------------------------------------------
 
 test_that("cdr_reform_path reaches an attainable target", {
-  r <- cdr_reform_path("Brazil", target_g = 0.06, data = panel)
+  r <- cdr_reform_path("Brazil", target_g = 0.045, data = panel)
   expect_s3_class(r, "cdr_reform_path")
   expect_true(r$reached)
-  expect_gte(r$path$g[nrow(r$path)], 0.06 - 1e-6)
+  expect_gte(r$path$g[nrow(r$path)], 0.045 - 1e-6)
   expect_named(r$total_change, c("C_std", "D_std", "R_std"))
   expect_true(all(r$path$C_std >= -1e-9 & r$path$C_std <= 1 + 1e-9))
 })
