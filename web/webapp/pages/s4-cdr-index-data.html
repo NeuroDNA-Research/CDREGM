@@ -41,15 +41,9 @@
           </ul>
         </div>
         <div class="content-block block-describe">
-          <h4>Data Sources</h4>
-          <ul>
-            <li><strong>GDPppp:</strong> IMF (constant international $2014)</li>
-            <li><strong>Capitalism:</strong> Index Mundi / total market capitalization (US$)</li>
-            <li><strong>Democracy:</strong> Democracy Ranking (rank-ordered, 1 = most democratic)</li>
-            <li><strong>Rule of Law:</strong> Transparency International Corruption Perceptions Index (inverted)</li>
-            <li><strong>Natural Resources:</strong> World Bank &mdash; total resource rents per capita</li>
-            <li><strong>Latitude:</strong> La Porta et al. (1999) &mdash; instrumental variable for 2SLS</li>
-          </ul>
+          <h4>Historical data sources</h4>
+          <p>GDP per person is measured in constant 2021 international dollars (PPP). Market capitalization per person is in current US dollars. Population, GDP and resource rents come from the World Bank. Capitalization also uses archived series and exchange reports.</p>
+          <p>Democracy uses EIU scores in publication years and V-Dem electoral democracy elsewhere. Corruption uses Transparency International CPI. Rank 1 is best among countries with a score in that year. CPI methodology changed in 2012.</p>
         </div>
       </div>
 
@@ -59,24 +53,25 @@
         <div class="eq" style="margin-top:0.5rem;">CDRs (sum index) = 1.53&middot;C + 0.14&middot;D + 0.23&middot;R</div>
         <div class="eq">CDRp (product index) = &minus;1.21&middot;C&middot;D&middot;R</div>
         <div class="eq">N (natural resources term) = 0.38&middot;N</div>
-        <div class="eq-note">The negative CDRp term represents democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. Data: 79 countries, year 2014 baseline; re-estimated 1995&ndash;2016 with identical results (global time invariance).</div>
+        <div class="eq-note">The published model interprets the negative CDRp term as democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. The calculator applies these published coefficients to the selected year’s reconstructed data.</div>
       </div>
 
+      <label for="panelYear">Observation year</label> <select id="panelYear"></select>
       <div class="table-preview">
         <table id="countryTable">
           <thead>
-            <tr><th>Country</th><th>GDPppp ($)</th><th>C</th><th>D</th><th>R</th><th>CDR index</th><th>N</th></tr>
+            <tr><th>Country</th><th>GDP per person (PPP)</th><th>Capitalization per person (US$)</th><th>Democracy rank</th><th>Corruption rank</th><th>C</th><th>D</th><th>R</th><th>CDR index</th><th>N</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-0.5rem; margin-bottom:1rem;">Click any column header to sort. This is the 8-country example table reproduced from the outline (P1 Tables 1&ndash;2 / P3 Table 1 contain the full 79-country panel).</p>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-0.5rem; margin-bottom:1rem;">Select a header to sort the 79 countries. A dash marks a missing input or index. Countries with all four inputs can be loaded in the calculator.</p>
 
       <div class="widget">
         <h4>Live CDR Index &amp; Predicted GDP Calculator <span class="widget-badge">real OLS formula</span></h4>
         <div class="widget-row">
           <div class="widget-field">
-            <label>Load example country
+            <label>Load country
               <select id="countrySelect"></select>
             </label>
           </div>
@@ -103,18 +98,17 @@
           <div class="out-item"><div class="out-val" id="outCDRIndex">&mdash;</div><div class="out-lbl">CDR index (CDRs+CDRp+N)</div></div>
           <div class="out-item"><div class="out-val" id="outGHat">&mdash;</div><div class="out-lbl">Predicted ĝ (OLS)</div></div>
           <div class="out-item"><div class="out-val" id="outGDP">&mdash;</div><div class="out-lbl">Predicted GDPppp</div></div>
-          <div class="out-item"><div class="out-val" id="outActual">&mdash;</div><div class="out-lbl">Actual GDPppp (if example loaded)</div></div>
+          <div class="out-item"><div class="out-val" id="outActual">&mdash;</div><div class="out-lbl">Observed GDP per person</div></div>
         </div>
         <div class="chart-container"><canvas id="cdrBubbleChart"></canvas></div>
-        <div class="widget-note">GDPppp vs CDR index. The highlighted bubble is the country defined by the sliders and moves each time C, D, R or N changes; the dashed line is the model's predicted GDPppp across the CDR index. Gray bubbles are the published example countries at their actual GDPppp.</div>
-        <div class="widget-note">Uses the real published OLS equation from &sect;6: ĝ = 1.53C + 0.14D + 0.23R &minus; 1.21&middot;C&middot;D&middot;R + 0.38N, inverse-transformed with G<sub>max</sub>=$83,066 (Singapore) and G<sub>min</sub>=$1,112 as in Applied Exercise 2 (&sect;12).</div>
+        <div class="widget-note">GDP per person (PPP) vs CDR index. The highlighted bubble is the country defined by the sliders and moves each time C, D, R or N changes; the dashed line is the model's predicted GDPppp across the CDR index. Gray bubbles are the countries with complete inputs in the selected year at their actual GDPppp.</div>
+        <div class="widget-note">Uses the real published OLS equation from &sect;6: ĝ = 1.53C + 0.14D + 0.23R &minus; 1.21&middot;C&middot;D&middot;R + 0.38N, converted to PPP GDP per person using the selected year’s minimum and maximum. <a href="../../data/SOURCES.md">Historical data sources</a>.</div>
       </div>
 
       <div class="source-bar">
         <span class="label">Sources</span>
         <div class="sources">
           <span class="src p1">P1 &middot; &sect;3 Data (Tables 1 &amp; 2: 79-country data), &sect;4 Analysis (variable definitions), pp. 3&ndash;6</span>
-          <span class="src p3">P3 &middot; &sect;3 CDR Index Definitions, Table 1 (21-country standardized data), Appendix A (raw data), pp. 4&ndash;6, 17</span>
           <span class="src p4">P4 &middot; &sect;4 Global Time Invariant CDR model (standardization), Table 1 (year panel), pp. 6&ndash;8</span>
         </div>
       </div>
@@ -130,28 +124,31 @@
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/widgets.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="../assets/js/historical-panel.js"></script>
+<script src="../assets/js/panel-view.js"></script>
 <script>
 // Published CDRs + CDRp value plus the natural-resources term.
-function cdrIndexOf(c) { return c.cdr + OLS.N * c.N; }
+function fmtValue(value, digits) { return value == null ? "—" : value.toFixed(digits); }
 function gdpClass(gdp) { return gdp >= 30000 ? "high" : gdp >= 12000 ? "mid" : "low"; }
 
 document.addEventListener("DOMContentLoaded", () => {
   initLayout("s4");
+  mountPanelYear();
 
   const tbody = document.querySelector("#countryTable tbody");
   CDR_COUNTRIES.forEach(c => {
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${c.flag} ${c.name}</td>
-      <td class="${gdpClass(c.gdp)}" data-sort="${c.gdp}">${c.gdp.toLocaleString()}</td>
-      <td>${c.C.toFixed(3)}</td><td>${c.D.toFixed(3)}</td><td>${c.R.toFixed(3)}</td>
-      <td class="${gdpClass(c.gdp)}">${cdrIndexOf(c).toFixed(3)}</td><td>${c.N.toFixed(3)}</td>`;
+      <td class="${gdpClass(c.gdp)}" data-sort="${c.gdp}">${Math.round(c.gdp).toLocaleString()}</td>
+      <td>${fmtValue(c.capPC, 2)}</td><td>${fmtValue(c.demRank, 0)}</td><td>${fmtValue(c.corrRank, 0)}</td><td>${fmtValue(c.C, 3)}</td><td>${fmtValue(c.D, 3)}</td><td>${fmtValue(c.R, 3)}</td>
+      <td class="${gdpClass(c.gdp)}">${fmtValue(c.cdr, 3)}</td><td>${fmtValue(c.N, 3)}</td>`;
     tbody.appendChild(tr);
   });
   makeSortable(document.getElementById("countryTable"));
 
   const select = document.getElementById("countrySelect");
   select.innerHTML = `<option value="">— manual sliders —</option>` +
-    CDR_COUNTRIES.map((c, i) => `<option value="${i}">${c.flag} ${c.name}</option>`).join("");
+    CDR_COUNTRIES.map((c, i) => `<option value="${i}" ${c.cdr == null ? "disabled" : ""}>${c.flag} ${c.name}</option>`).join("");
 
   const sliders = { C: document.getElementById("sliderC"), D: document.getElementById("sliderD"), R: document.getElementById("sliderR"), N: document.getElementById("sliderN") };
   const vals = { C: document.getElementById("valC"), D: document.getElementById("valD"), R: document.getElementById("valR"), N: document.getElementById("valN") };
@@ -186,8 +183,8 @@ document.addEventListener("DOMContentLoaded", () => {
               fill: false
             },
             {
-              label: "Example countries (actual)",
-              data: CDR_COUNTRIES.map(c => ({ x: cdrIndexOf(c), y: c.gdp, r: 7, label: `${c.flag} ${c.name}` })),
+              label: "Observed countries",
+              data: CDR_COUNTRIES.filter(c => c.cdr != null).map(c => ({ x: c.cdr, y: c.gdp, r: 7, label: `${c.flag} ${c.name}` })),
               backgroundColor: "rgba(148,163,184,0.45)",
               borderColor: "rgba(226,232,240,0.7)",
               borderWidth: 1
@@ -206,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           scales: {
             x: { type: "linear", suggestedMin: 0, suggestedMax: 1, title: { display: true, text: "CDR index (CDRs + CDRp + N)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
-            y: { min: 0, suggestedMax: 100000, title: { display: true, text: "GDPppp ($)", color: "#94a3b8" }, ticks: { color: "#94a3b8", callback: (v) => "$" + (v / 1000) + "k" }, grid: { color: "rgba(148,163,184,0.08)" } }
+            y: { min: 0, suggestedMax: 100000, title: { display: true, text: "GDP per person (2021 international $)", color: "#94a3b8" }, ticks: { color: "#94a3b8", callback: (v) => "$" + (v / 1000) + "k" }, grid: { color: "rgba(148,163,184,0.08)" } }
           }
         }
       });
@@ -217,9 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!bubbleChart) return;
     const live = bubbleChart.data.datasets[0];
     live.data[0].x = cdrIndex;
-    live.data[0].y = inverseGDP(cdrIndex);
+    live.data[0].y = annualGDP(cdrIndex);
     live.data[0].label = label;
-    bubbleChart.data.datasets[1].data = [0, Math.max(1, cdrIndex)].map(x => ({ x, y: inverseGDP(x) }));
+    bubbleChart.data.datasets[1].data = [0, Math.max(1, cdrIndex)].map(x => ({ x, y: annualGDP(x) }));
     bubbleChart.update();
   }
 
@@ -231,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const gHat = olsGHat({ C, D, R, N });
     outIndex.textContent = cdrIndex.toFixed(3);
     outG.textContent = gHat.toFixed(3);
-    outGDP.textContent = fmtUSD(inverseGDP(gHat));
+    outGDP.textContent = fmtUSD(annualGDP(gHat));
     updateBubbleChart(cdrIndex, picked ? `${picked.flag} ${picked.name} (predicted)` : "Slider country (predicted)");
   }
 

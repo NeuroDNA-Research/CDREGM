@@ -16,7 +16,7 @@
         <div class="section-num">08</div>
         <div class="section-title-wrap">
           <h1>Global Time Invariance &mdash; A Scientific Law</h1>
-          <div class="subtitle">CDR parameters are stable across 22 years (1995&ndash;2016) and across all countries &mdash; qualifying CDR as a scientific law</div>
+          <div class="subtitle">Compare the published stability claim with annual estimates from the reconstructed 79-country panel</div>
         </div>
       </div>
 
@@ -46,9 +46,9 @@
       </div>
 
       <div class="widget">
-        <h4>CDR Parameters Over Time, 1995&ndash;2016 <span class="widget-badge">illustrative</span></h4>
+        <h4>CDR Parameters Over Time, 1995&ndash;2016 <span class="widget-badge">annual estimates</span></h4>
         <div class="chart-container"><canvas id="invarianceChart"></canvas></div>
-        <div class="widget-note">This chart draws flat reference lines at the published coefficient values to illustrate the <em>claim</em> of stability across the 22-year panel. It is not plotted from the exact year-by-year estimates &mdash; those are in P2 Appendix E Fig. 6 and P4 &sect;4 Table 1 (year panel 2008&ndash;2014).</div>
+        <div class="widget-note">Each point is an OLS estimate from that year’s reconstructed observations, with standardized GDP per person as the outcome. Hover over a point for its sample size. The fitted model includes an intercept.</div>
       </div>
 
       <div class="source-bar">
@@ -70,28 +70,29 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="../assets/js/historical-panel.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   initLayout("s8");
-  const years = []; for (let y = 1995; y <= 2016; y++) years.push(String(y));
-  const flat = (v) => years.map(() => v);
+  const years = Object.keys(HISTORICAL_PANEL);
+  const series = (key) => years.map(y => HISTORICAL_PANEL[y].fit[key]);
   try {
   new Chart(document.getElementById("invarianceChart"), {
     type: "line",
     data: {
       labels: years,
       datasets: [
-        { label: "β_C (OLS)", data: flat(OLS.C), borderColor: "#93c5fd", pointRadius: 0, borderWidth: 2 },
-        { label: "β_D (OLS)", data: flat(OLS.D), borderColor: "#86efac", pointRadius: 0, borderWidth: 2 },
-        { label: "β_R (OLS)", data: flat(OLS.R), borderColor: "#fca5a5", pointRadius: 0, borderWidth: 2 },
-        { label: "β_CDR (OLS)", data: flat(OLS.CDR), borderColor: "#f59e0b", pointRadius: 0, borderWidth: 2 },
-        { label: "β_N (OLS)", data: flat(OLS.N), borderColor: "#c4b5fd", pointRadius: 0, borderWidth: 2 },
-        { label: "R²adj", data: flat(OLS.R2), borderColor: "#e2e8f0", borderDash: [4,3], pointRadius: 0, borderWidth: 1.5 }
+        { label: "β_C (OLS)", data: series("C"), borderColor: "#93c5fd", pointRadius: 2, borderWidth: 2 },
+        { label: "β_D (OLS)", data: series("D"), borderColor: "#86efac", pointRadius: 2, borderWidth: 2 },
+        { label: "β_R (OLS)", data: series("R"), borderColor: "#fca5a5", pointRadius: 2, borderWidth: 2 },
+        { label: "β_CDR (OLS)", data: series("CDR"), borderColor: "#f59e0b", pointRadius: 2, borderWidth: 2 },
+        { label: "β_N (OLS)", data: series("N"), borderColor: "#c4b5fd", pointRadius: 2, borderWidth: 2 },
+        { label: "R²adj", data: series("R2"), borderColor: "#e2e8f0", borderDash: [4,3], pointRadius: 2, borderWidth: 1.5 }
       ]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#e2e8f0", font: { size: 10 } } } },
+      plugins: { tooltip: { callbacks: { afterLabel: item => "Countries: " + HISTORICAL_PANEL[item.label].fit.n } }, legend: { labels: { color: "#e2e8f0", font: { size: 10 } } } },
       scales: {
         x: { ticks: { color: "#94a3b8", maxTicksLimit: 12 }, grid: { color: "rgba(148,163,184,0.06)" } },
         y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } }

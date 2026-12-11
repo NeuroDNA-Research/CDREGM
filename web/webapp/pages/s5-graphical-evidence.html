@@ -35,7 +35,8 @@
       </div>
 
       <div class="widget">
-        <h4>Chart Explorer <span class="widget-badge">live, real 8-country data</span></h4>
+        <h4>Chart Explorer <span class="widget-badge">79-country panel</span></h4>
+        <label for="panelYear">Observation year</label> <select id="panelYear"></select>
         <div class="tab-bar" id="chartTabs">
           <button class="tab-btn active" data-var="C">GDP vs Capitalism</button>
           <button class="tab-btn" data-var="D">GDP vs Democracy</button>
@@ -49,24 +50,23 @@
 
       <div class="finding">
         <div class="find-label">Remarkable Finding</div>
-        "The CDR contribution to explaining variation in GDP is 0.77/0.06 &asymp; 12.83 times the contribution from natural resources. Intangible assets are astonishingly more impactful than the tangible ones." &mdash; P3, &sect;5 Correlation
+        The published model attributes 77% of explained GDP variation to the institutional terms and 6% to natural resources.
       </div>
 
       <div class="content-block block-describe">
         <h4>The Vexillological Chart</h4>
-        <p>P2 Appendix A reproduces a "G vs CDR index" scatter plot using country flag bubbles, where bubble size is proportional to the square root of population. 79 countries form a nearly straight line, confirming that the CDR-to-GDP relationship holds regardless of country size, geographic location, culture, or population characteristics. The 8-country subset above (flag markers) shows the same pattern.</p>
+        <p>P2 Appendix A reproduces a "G vs CDR index" scatter plot using country flag bubbles, where bubble size is proportional to the square root of population. 79 countries form a nearly straight line, confirming that the CDR-to-GDP relationship holds regardless of country size, geographic location, culture, or population characteristics. The charts show the available country observations for the selected year.</p>
       </div>
 
       <div class="widget">
         <h4>Fig. 6 &middot; 4D Bubble Graph <span class="widget-badge">live chart</span></h4>
         <div class="chart-container"><canvas id="bubble4dChart"></canvas></div>
-        <div class="widget-note">Axes: Democracy (D, horizontal) and Capitalism (C, vertical). Bubble size represents GDPppp; bubble color represents Rule of Law (R): dark &ndash; low R, light &ndash; high R. This 2D projection renders the published 4D idea in-browser using the available country examples.</div>
+        <div class="widget-note">Axes: Democracy (D, horizontal) and Capitalism (C, vertical). Bubble size represents GDPppp; bubble color represents Rule of Law (R): dark &ndash; low R, light &ndash; high R. This 2D projection renders the published 4D idea in-browser using the selected year’s available observations.</div>
       </div>
 
       <div class="source-bar">
         <span class="label">Sources</span>
         <div class="sources">
-          <span class="src p3">P3 &middot; &sect;4 Graphical Analysis &mdash; GDP vs C (Fig.1), D (Fig.2), R (Fig.3), CDR (Fig.4), N (Fig.5), pp. 7&ndash;9</span>
           <span class="src p1">P1 &middot; &sect;4 Analysis Fig.1 (4D bubble graph C,D,R,GDPppp), p. 5</span>
           <span class="src p2">P2 &middot; Appendix A &mdash; G vs CDR index vexillological chart (Fig.2), p. 15</span>
           <span class="src p4">P4 &middot; &sect;4 Fig.3 &mdash; G vs CDR index (79 countries, year 2014), pp. 7&ndash;8</span>
@@ -83,15 +83,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="../assets/js/layout.js"></script>
 <script src="../assets/js/data.js"></script>
+<script src="../assets/js/historical-panel.js"></script>
+<script src="../assets/js/panel-view.js"></script>
 <script>
 const VAR_LABELS = { C: "Capitalism (C)", D: "Democracy (D)", R: "Rule of Law (R)", cdr: "CDR Index", N: "Natural Resources (N)" };
-const VAR_NOTES = {
-  C: "C alone explains roughly 59% of GDP variation across the sample (§6).",
-  D: "D alone explains roughly 5% incremental variation — a weaker but positive relationship (§6).",
-  R: "R alone explains roughly 10% incremental variation (§6).",
-  cdr: "The combined CDR index (C, D, R together) explains ~83% of GDP variation — nearly linear, \"the CDR law.\"",
-  N: "Natural resource rents explain only ~6% of variation — high-resource countries (Russia, Nigeria) cluster low-GDP; low-resource countries (Singapore, Japan) cluster high-GDP."
-};
+
 
 let chart;
 function ruleOfLawColor(r, alpha = 0.75) {
@@ -104,7 +100,7 @@ function ruleOfLawColor(r, alpha = 0.75) {
 function buildChart(varKey) {
   try {
   const ctx = document.getElementById("scatterChart");
-  const points = CDR_COUNTRIES.map(c => ({ x: c[varKey], y: c.gdp, label: `${c.flag} ${c.name}` }));
+  const points = CDR_COUNTRIES.filter(c => c[varKey] != null).map(c => ({ x: c[varKey], y: c.gdp, label: `${c.flag} ${c.name}` }));
   if (chart) chart.destroy();
   chart = new Chart(ctx, {
     type: "scatter",
@@ -124,19 +120,19 @@ function buildChart(varKey) {
         tooltip: { callbacks: { label: (ctx) => `${ctx.raw.label}: ${VAR_LABELS[varKey]}=${ctx.raw.x.toFixed(3)}, GDPppp=$${ctx.raw.y.toLocaleString()}` } }
       },
       scales: {
-        x: { title: { display: true, text: VAR_LABELS[varKey] + " (standardized 0–1)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
-        y: { title: { display: true, text: "GDPppp ($)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } }
+        x: { title: { display: true, text: VAR_LABELS[varKey] + "", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
+        y: { title: { display: true, text: "GDP per person (2021 international $)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } }
       }
     }
   });
-  document.getElementById("scatterNote").textContent = VAR_NOTES[varKey] + " (8 published example countries shown; full panel is 79 countries — see sources below.)";
+  document.getElementById("scatterNote").textContent = `${points.length} of 79 countries have both observations in ${panelYear}.`;
   } catch (e) { console.error("Scatter chart failed to render:", e); }
 }
 
 function buildBubble4DChart() {
   try {
   const ctx = document.getElementById("bubble4dChart");
-  const points = CDR_COUNTRIES.map(c => ({
+  const points = CDR_COUNTRIES.filter(c => [c.C, c.D, c.R].every(Number.isFinite)).map(c => ({
     x: c.D,
     y: c.C,
     r: 6 + Math.sqrt(c.gdp) / 18,
@@ -181,6 +177,7 @@ function buildBubble4DChart() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initLayout("s5");
+  mountPanelYear();
   buildChart("C");
   buildBubble4DChart();
   document.querySelectorAll("#chartTabs .tab-btn").forEach(btn => {

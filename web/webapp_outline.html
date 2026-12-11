@@ -741,7 +741,7 @@
       <h3>Source PDFs</h3>
       <span class="pdf-tag p1">P1 &middot; 4D CDR Growth Model<br>(Ridley &amp; Llaugel, 2022)</span>
       <span class="pdf-tag p2">P2 &middot; Advances in CDR Theory<br>(Ridley &amp; Llaugel, 2018)</span>
-      <span class="pdf-tag p3">P3 &middot; A New CDR Index<br>(Ridley &amp; Khan)</span>
+      <span class="pdf-tag p3">P3 &middot; Decoupling Entrepreneurship Capital<br>(Ridley &amp; Khan, 2019)</span>
       <span class="pdf-tag p4">P4 &middot; Supply Side Unveiled<br>(Ridley / Llaugel)</span>
       <span class="pdf-tag p5">P5 · AI in Human Collaboration<br>Skills (Ridley, Llaugel &amp; Garcia)</span>
     </div>
@@ -758,7 +758,6 @@
       <div class="sources" style="margin-top:1rem;">
         <span class="src p1">P1 &middot; Abstract, §1&ndash;5</span>
         <span class="src p2">P2 &middot; §1&ndash;5, Appendices A&ndash;F</span>
-        <span class="src p3">P3 &middot; §1&ndash;6, Appendix A</span>
         <span class="src p4">P4 &middot; §1&ndash;9, Appendix A</span>
       </div>
     </div>
@@ -813,7 +812,6 @@
         <div class="sources">
           <span class="src p2">P2 &middot; §2 Historical Background, Fig. 1 (Maddison 2010 data), pp. 2&ndash;3</span>
           <span class="src p4">P4 &middot; §1 Introduction, Fig. 1 (US GDP 1870&ndash;2011), pp. 1&ndash;3</span>
-          <span class="src p3">P3 &middot; §1 Introduction, §4 Graphical Analysis §GDP vs Natural Resources, pp. 1, 9</span>
         </div>
       </div>
     </div>
@@ -902,7 +900,6 @@
         <span class="label">Sources</span>
         <div class="sources">
           <span class="src p2">P2 &middot; §2 Historical Background, §3 Chronological Review, pp. 1&ndash;6 (Table: Growth Concepts, Fig.1)</span>
-          <span class="src p3">P3 &middot; §2 Literature Review: Economic Freedom, Political Freedom, Parsimony, pp. 2&ndash;3</span>
           <span class="src p4">P4 &middot; §1 Introduction (history of CDR development), §2 Supply-side wealth, pp. 1&ndash;4</span>
         </div>
       </div>
@@ -935,7 +932,7 @@
         <div class="def-card cap">
           <div class="symbol">C</div>
           <div class="term">Capitalism (C)</div>
-          <div class="definition">The mechanism for the collection and assembly of capital, measured by total market capitalization. Reflects entrepreneurship capital (exogenous new ideas) plus capital stock (endogenous prior ideas). C is partially endogenous; 2SLS corrects this bias via latitude as instrumental variable.</div>
+          <div class="definition">The mechanism for the collection and assembly of capital, measured by market capitalization per person. Reflects entrepreneurship capital (exogenous new ideas) plus capital stock (endogenous prior ideas). C is partially endogenous; 2SLS corrects this bias via latitude as instrumental variable.</div>
         </div>
         <div class="def-card dem">
           <div class="symbol">D</div>
@@ -955,7 +952,7 @@
         <div class="def-card entr">
           <div class="symbol">ê</div>
           <div class="term">Entrepreneurship Capital</div>
-          <div class="definition">The exogenous component of C: pure human ideas of imagination and creativity. Separated from capital stock via 2SLS using latitude as IV. Contributes ~85% to GDP generation (vs. 15% from accumulated capital stock). The true source of new wealth creation.</div>
+          <div class="definition">The exogenous component of C: pure human ideas of imagination and creativity. Separated from capital stock via 2SLS using latitude as IV. Contributes ~85% to total capital (vs. 15% from accumulated capital stock). The true source of new wealth creation.</div>
         </div>
       </div>
 
@@ -984,7 +981,6 @@
         <div class="sources">
           <span class="src p1">P1 &middot; §1 Introduction (definitions, catalysis), Nomenclature pp. 12&ndash;13</span>
           <span class="src p2">P2 &middot; §4 CDR model definitions (bold italics), pp. 6&ndash;7</span>
-          <span class="src p3">P3 &middot; §3 CDR Index &mdash; Definitions, §Statistical Analysis Causation, pp. 3&ndash;5, 11&ndash;12</span>
           <span class="src p4">P4 &middot; §3 Structures of CDR (Endogenous/Exogenous variables), Appendix A.2 Nomenclature, pp. 6, 15</span>
         </div>
       </div>
@@ -1025,50 +1021,21 @@
           </ul>
         </div>
         <div class="content-block block-describe">
-          <h4>Data Sources</h4>
-          <ul>
-            <li><strong>GDPppp:</strong> IMF (constant international $2014)</li>
-            <li><strong>Capitalism:</strong> Index Mundi / total market capitalization (US$)</li>
-            <li><strong>Democracy:</strong> Democracy Ranking (rank-ordered, 1 = most democratic)</li>
-            <li><strong>Rule of Law:</strong> Transparency International Corruption Perceptions Index (inverted)</li>
-            <li><strong>Natural Resources:</strong> World Bank &mdash; total resource rents per capita</li>
-            <li><strong>Latitude:</strong> La Porta et al. (1999) &mdash; instrumental variable for 2SLS</li>
-          </ul>
+          <h4>Historical data sources</h4>
+          <p>GDP per person is measured in constant 2021 international dollars (PPP). Market capitalization per person is in current US dollars. Population, GDP and resource rents come from the World Bank. Capitalization also uses archived series and exchange reports.</p>
+          <p>Democracy uses EIU scores in publication years and V-Dem electoral democracy elsewhere. Corruption uses Transparency International CPI. Rank 1 is best among countries with a score in that year. CPI methodology changed in 2012.</p>
         </div>
       </div>
 
       <div class="equation-box">
         <div class="eq-label">CDR Index Decomposition</div>
-        <div class="eq">CDR index = CDRs + CDRp</div>
+        <div class="eq">CDR index = CDRs + CDRp + 0.38N</div>
         <div class="eq" style="margin-top:0.5rem;">CDRs (sum index) = 1.53&middot;C + 0.14&middot;D + 0.23&middot;R</div>
         <div class="eq">CDRp (product index) = &minus;1.21&middot;C&middot;D&middot;R</div>
-        <div class="eq-note">The negative CDRp term represents democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. Data: 79 countries, year 2014 baseline; re-estimated 1995&ndash;2016 with identical results (global time invariance).</div>
+        <div class="eq-note">The negative CDRp term represents democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. The historical explorer applies the published coefficients to reconstructed annual data.</div>
       </div>
 
-      <div class="table-preview">
-        <table>
-          <thead>
-            <tr>
-              <th>Country</th>
-              <th>GDPppp ($)</th>
-              <th>C</th>
-              <th>D</th>
-              <th>R</th>
-              <th>CDR index</th>
-              <th>N</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Singapore</td><td class="high">83,066</td><td>0.576</td><td>0.517</td><td>0.960</td><td class="high">0.829</td><td>0.000</td></tr>
-            <tr><td>Hong Kong</td><td class="high">55,097</td><td>0.866</td><td>0.919</td><td>0.927</td><td class="high">0.774</td><td>0.000</td></tr>
-            <tr><td>United States</td><td class="high">51,281</td><td>0.445</td><td>0.913</td><td>0.907</td><td class="high">0.572</td><td>0.017</td></tr>
-            <tr><td>Norway</td><td class="high">67,166</td><td>0.373</td><td>0.980</td><td>0.973</td><td class="high">0.501</td><td>0.172</td></tr>
-            <tr><td>Japan</td><td class="mid">37,519</td><td>0.223</td><td>0.899</td><td>0.920</td><td class="mid">0.456</td><td>0.000</td></tr>
-            <tr><td>China</td><td class="low">13,224</td><td>0.021</td><td>0.195</td><td>0.460</td><td class="low">0.162</td><td>0.018</td></tr>
-            <tr><td>Nigeria</td><td class="low">6,054</td><td>0.000</td><td>0.396</td><td>0.247</td><td class="low">0.112</td><td>0.023</td></tr>
-            <tr><td>Russia</td><td class="low">24,449</td><td>0.046</td><td>0.128</td><td>0.253</td><td class="low">0.145</td><td>0.110</td></tr>
-          </tbody>
-        </table>
+      <div><p><a href="webapp/pages/s4-cdr-index-data.html">Explore 79 countries by year, 1995–2016</a></p>
       </div>
 
       <div class="interactive">
@@ -1084,7 +1051,6 @@
         <span class="label">Sources</span>
         <div class="sources">
           <span class="src p1">P1 &middot; §3 Data (Tables 1 &amp; 2: 79-country data), §4 Analysis (variable definitions), pp. 3&ndash;6</span>
-          <span class="src p3">P3 &middot; §3 CDR Index Definitions, Table 1 (21-country standardized data), Appendix A (raw data), pp. 4&ndash;6, 17</span>
           <span class="src p4">P4 &middot; §4 Global Time Invariant CDR model (standardization), Table 1 (year panel), pp. 6&ndash;8</span>
         </div>
       </div>
@@ -1150,7 +1116,7 @@
 
       <div class="finding">
         <div class="find-label">Remarkable Finding</div>
-        "The CDR contribution to explaining variation in GDP is 0.77/0.06 &asymp; 12.83 times the contribution from natural resources. Intangible assets are astonishingly more impactful than the tangible ones." &mdash; P3, §5 Correlation
+        The published model attributes 77% of explained GDP variation to the institutional terms and 6% to natural resources.
       </div>
 
       <div class="content-block block-describe" style="margin-top:1rem;">
@@ -1171,7 +1137,6 @@
       <div class="source-bar">
         <span class="label">Sources</span>
         <div class="sources">
-          <span class="src p3">P3 &middot; §4 Graphical Analysis &mdash; GDP vs C (Fig.1), D (Fig.2), R (Fig.3), CDR (Fig.4), N (Fig.5), pp. 7&ndash;9</span>
           <span class="src p1">P1 &middot; §4 Analysis Fig.1 (4D bubble graph C,D,R,GDPppp), p. 5</span>
           <span class="src p2">P2 &middot; Appendix A &mdash; G vs CDR index vexillological chart (Fig.2), p. 15</span>
           <span class="src p4">P4 &middot; §4 Fig.3 &mdash; G vs CDR index (79 countries, year 2014), pp. 7&ndash;8</span>
@@ -1259,7 +1224,6 @@
         <span class="label">Sources</span>
         <div class="sources">
           <span class="src p1">P1 &middot; §4 Analysis (OLS + 2SLS equations, partial correlations), pp. 6&ndash;7</span>
-          <span class="src p3">P3 &middot; §5 Statistical Analysis (Table 2 regression, correlation, causation, economic interpretation), pp. 10&ndash;13</span>
           <span class="src p2">P2 &middot; Appendix A (OLS model), Appendix B (2SLS), pp. 15&ndash;16</span>
           <span class="src p4">P4 &middot; §4 Global Time Invariant CDR model (OLS + 2SLS, Table 2), pp. 6&ndash;11</span>
         </div>
@@ -1284,14 +1248,14 @@
         <h4>Learning Objectives</h4>
         <ul>
           <li>Distinguish entrepreneurship capital (exogenous, imagination &amp; creativity) from capital stock (endogenous, accumulated prior ideas)</li>
-          <li>Explain why entrepreneurship capital contributes ~6&times; more to GDP than capital stock</li>
+          <li>Explain why entrepreneurship capital represents about six times the share of total capital attributed to accumulated stock</li>
           <li>Describe the D+R information channel through which entrepreneurial ideas are detected and acted on</li>
         </ul>
       </div>
 
       <div class="stat-row">
-        <div class="stat-chip acc-stat"><div class="val">85%</div><div class="lbl">Entrepreneurship capital contribution to G</div></div>
-        <div class="stat-chip n-stat"><div class="val">15%</div><div class="lbl">Capital stock contribution to G</div></div>
+        <div class="stat-chip acc-stat"><div class="val">85%</div><div class="lbl">Entrepreneurship share of total capital</div></div>
+        <div class="stat-chip n-stat"><div class="val">15%</div><div class="lbl">Capital stock share of total capital</div></div>
         <div class="stat-chip acc-stat"><div class="val">6&times;</div><div class="lbl">New ideas vs. old capital stock</div></div>
         <div class="stat-chip c-stat"><div class="val">~21%</div><div class="lbl">Optimal reinvestment in capital stock (= World Bank GFCF)</div></div>
       </div>
@@ -1314,7 +1278,7 @@
       <div class="figure-placeholder">
         <span class="fig-icon">💡</span>
         <div class="fig-title">Figure: Democratic Law-Abiding Entrepreneurial GDP-Creating Process</div>
-        <div class="fig-caption">Three-box flow diagram (from P3 Fig.7 / P2 Appendix C Fig.4): [Entrepreneurship &beta;<sub>N</sub>N + &epsilon;<sub>CDR</sub>] &rarr; Catalyst [Democracy + Rule of Law &beta;<sub>0</sub> + &beta;<sub>D</sub>D + &beta;<sub>R</sub>R] &rarr; [Capitalism &beta;<sub>C</sub>ê + &beta;<sub>CDR</sub>ê&middot;D&middot;R] &rarr; G. Arrows show Innovation &rarr; Catalyst &rarr; Investment flow.</div>
+        <div class="fig-caption">Three-box flow diagram (from P2 Appendix C Fig.4): [Entrepreneurship &beta;<sub>N</sub>N + &epsilon;<sub>CDR</sub>] &rarr; Catalyst [Democracy + Rule of Law &beta;<sub>0</sub> + &beta;<sub>D</sub>D + &beta;<sub>R</sub>R] &rarr; [Capitalism &beta;<sub>C</sub>ê + &beta;<sub>CDR</sub>ê&middot;D&middot;R] &rarr; G. Arrows show Innovation &rarr; Catalyst &rarr; Investment flow.</div>
       </div>
 
       <div class="interactive">
@@ -1329,8 +1293,8 @@
       <div class="source-bar">
         <span class="label">Sources</span>
         <div class="sources">
+          <span class="src p3">P3 &middot; Decoupling Entrepreneurship Capital from Capital Stock</span>
           <span class="src p2">P2 &middot; Appendix C (Entrepreneurship: information theory, Fig.4), Appendix D (Elasticity), pp. 17&ndash;18</span>
-          <span class="src p3">P3 &middot; §Entrepreneurship (chicken-duck example, dead capital, shale example), §Discussion, pp. 13&ndash;15</span>
           <span class="src p4">P4 &middot; §2 Supply-side wealth (garbage bag, supply-side examples), §5 New vs. old capital (2SLS results), §8 Entrepreneurship elasticity, pp. 3&ndash;4, 10&ndash;13</span>
           <span class="src p1">P1 &middot; §4.1 Parametric derivation (2SLS decoupling), p. 7</span>
         </div>
@@ -1559,7 +1523,6 @@
 
         <div class="sources">
           <span class="src p2">P2 &middot; §4 Implications for Immigration, Discussion (CDR can be taught, property rights difficulty), pp. 9&ndash;10</span>
-          <span class="src p3">P3 &middot; §4 Comparison of Selected Countries (Norway, Poland, Chile, China, Russia), §Discussion, §Conclusions, pp. 9&ndash;10, 15&ndash;16</span>
           <span class="src p4">P4 &middot; §1 Introduction (CDR history, Magna Carta &rarr; industrial revolution), §9 Conclusions (Dutch disease offset), pp. 1&ndash;2, 13&ndash;14</span>
         </div>
       </div>
@@ -1611,7 +1574,6 @@
         <div class="sources">
           <span class="src p2">P2 &middot; Appendix F: Integrating CDR macro with micro production function, pp. 20</span>
           <span class="src p4">P4 &middot; §2 Supply-side wealth (Brain/Brawn Fig.2), §3 Structures of CDR (endogenous/exogenous), pp. 3&ndash;6</span>
-          <span class="src p3">P3 &middot; §Discussion (production function fallacy, plus-sum capitalism), p. 15</span>
         </div>
       </div>
     </div>
@@ -1663,7 +1625,7 @@
             <li><strong>1.</strong> GDP is governed by a scientific law: G = f(C, D, R) &mdash; global time invariant, parsimonious, R&sup2; = 83%.</li>
             <li><strong>2.</strong> The source of all wealth is human imagination and creativity (entrepreneurship capital), not natural resources or physical labor.</li>
             <li><strong>3.</strong> Capitalism, Democracy, and Rule of Law are the only policy-controllable determinants of GDP. Natural resources, geography, culture, population size are negligible.</li>
-            <li><strong>4.</strong> Entrepreneurship capital (new ideas) contributes ~6&times; more to GDP than capital stock (old ideas). CDR contributes ~13&times; more than natural resources.</li>
+            <li><strong>4.</strong> Entrepreneurship capital (new ideas) represents about six times the share of total capital attributed to accumulated stock. CDR contributes ~13&times; more than natural resources.</li>
             <li><strong>5.</strong> The theoretical steady-state growth rate is ~1.8% (= &frac14;e&sup2;). The theoretical maximum single-year growth is ~30%. Sustained growth above ~1.8% will eventually cause overheating.</li>
             <li><strong>6.</strong> Democracy creates friction (negative C&middot;D&middot;R interaction) &mdash; this is necessary and unavoidable in a democratic system. The optimal response is to accelerate democratic decision-making, not reduce democracy.</li>
             <li><strong>7.</strong> High CDR countries are where ideas go to fly. Low CDR countries are where ideas go to die.</li>
@@ -1677,7 +1639,7 @@
           <ul>
             <li><strong>D1.</strong> The CDR model excludes government spending (its coefficient is statistically insignificant). How does this challenge both Keynesian and supply-side fiscal policy prescriptions?</li>
             <li><strong>D2.</strong> CDR theory suggests wealth is unlimited because it originates in human imagination, which is unlimited (Simon, 1981). Evaluate this claim against resource-constrained growth frameworks.</li>
-            <li><strong>D3.</strong> "It is in the positive-sum self-interest of rich countries to help poor countries develop their CDR institutions." Evaluate this claim using the plus-sum capitalism framework from P3 §Discussion.</li>
+            <li><strong>D3.</strong> "It is in the positive-sum self-interest of rich countries to help poor countries develop their CDR institutions." Evaluate this claim using the plus-sum capitalism framework.</li>
             <li><strong>D4.</strong> Property rights are described as essential to rule of law. De Soto (2000) found 90% of countries have no property rights for the common person. What are the specific barriers to implementing property rights in developing countries?</li>
           </ul>
         </div>
@@ -1687,7 +1649,6 @@
         <span class="label">Sources</span>
         <div class="sources">
           <span class="src p2">P2 &middot; §4 Discussion (CDR education, oppressed communities), §5 Conclusions, pp. 8&ndash;13</span>
-          <span class="src p3">P3 &middot; §6 Conclusions (policy prescriptions, entrepreneurship education), pp. 15&ndash;16</span>
           <span class="src p4">P4 &middot; Appendix A.1 Summary of CDR Findings, pp. 15</span>
           <span class="src p1">P1 &middot; §5 Conclusions, Nomenclature, pp. 11&ndash;12</span>
         </div>
@@ -1874,7 +1835,7 @@
     <strong>[P2] Ridley, A.D. &amp; Llaugel, F. (2018)</strong> "Advances in the CDR economic theory of entrepreneurship and GDP: from survey of economic growth models to unified theory." Copyright 7/1/2018. 20 pp. + Appendices A&ndash;F. &mdash; <em>Provides: historical survey from Malthus to CDR; implications for immigration; 3.7% growth derivation; entrepreneurship elasticity (Appendix D); global time invariance (Appendix E); macro&ndash;micro integration (Appendix F); information theory of entrepreneurship (Appendix C).</em>
   </div>
   <div class="pdf-ref p3">
-    <strong>[P3] Ridley, A.D. &amp; Khan, A.</strong> "A New CDR Index and its Implications for Entrepreneurship and Economic Growth." 20 pp. + Appendix A. &mdash; <em>Provides: formal CDR index construction; 5-chart graphical analysis (GDP vs C, D, R, CDR, N); Table 1 (21-country flagged standardized data); regression Table 2; Dutch disease discussion; country comparisons (Norway, Poland, Chile, China, Russia, Nigeria, Singapore); entrepreneurship information theory; world corruption map.</em>
+    <strong>[P3] Ridley, A.D. &amp; Khan, A. (2019).</strong> &ldquo;Decoupling Entrepreneurship Capital from Capital Stock.&rdquo; <em>Bulletin of Political Economy</em>, 13(1), 77&ndash;86.
   </div>
   <div class="pdf-ref p4">
     <strong>[P4] Ridley, A.D.</strong> "Advances in Capitalism/Democracy/Rule of law economic theory of Entrepreneurship: supply side unveiled." 20 pp. + Appendices A1&ndash;A3. &mdash; <em>Provides: supply-side economics (Brain/Brawn framework, Fig.2); Granger causality test for D and R (§6); total and marginal contributions to g (§7); entrepreneurship capital elasticity and reinvestment strategy (§8); year panel Table 1 (2008&ndash;2014); World Corruption Map (Appendix A.3); summary of 11 CDR findings (Appendix A.1).</em>

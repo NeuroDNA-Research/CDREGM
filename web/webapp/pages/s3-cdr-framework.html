@@ -37,11 +37,11 @@
       </div>
 
       <div class="def-grid">
-        <div class="def-card cap"><div class="symbol">C</div><div class="term">Capitalism (C)</div><div class="definition">The mechanism for the collection and assembly of capital, measured by total market capitalization. Reflects entrepreneurship capital (exogenous new ideas) plus capital stock (endogenous prior ideas). C is partially endogenous; 2SLS corrects this bias via latitude as instrumental variable.</div></div>
+        <div class="def-card cap"><div class="symbol">C</div><div class="term">Capitalism (C)</div><div class="definition">The mechanism for the collection and assembly of capital, measured by market capitalization per person. Reflects entrepreneurship capital (exogenous new ideas) plus capital stock (endogenous prior ideas). C is partially endogenous; 2SLS corrects this bias via latitude as instrumental variable.</div></div>
         <div class="def-card dem"><div class="symbol">D</div><div class="term">Democracy (D)</div><div class="definition">Private workforce idea participation and periodic election of public representatives. An exogenous catalyst for the C&rarr;G conversion process. D creates new pathways for optimal capital deployment. Measured by democracy ranking (highest = 1, lowest = number of countries).</div></div>
         <div class="def-card rol"><div class="symbol">R</div><div class="term">Rule of Law (R)</div><div class="definition">The reverse of corruption; protection of shareholder and property rights. An exogenous catalyst that attracts capital by providing governance stability. Measured by inverse corruption ranking. Encompasses property rights &mdash; prerequisite for capital collateral and foreign direct investment.</div></div>
         <div class="def-card gdp"><div class="symbol">G</div><div class="term">GDPppp (G)</div><div class="definition">Real per-capita gross domestic product adjusted for purchasing power parity. Standardized: g = (G &minus; lowest G)/(highest G &minus; lowest G), ensuring 0 &le; g &le; 1 across all countries.</div></div>
-        <div class="def-card entr"><div class="symbol">&#264;</div><div class="term">Entrepreneurship Capital</div><div class="definition">The exogenous component of C: pure human ideas of imagination and creativity. Separated from capital stock via 2SLS using latitude as IV. Contributes ~85% to GDP generation (vs. 15% from accumulated capital stock). The true source of new wealth creation.</div></div>
+        <div class="def-card entr"><div class="symbol">&#264;</div><div class="term">Entrepreneurship Capital</div><div class="definition">The exogenous component of C: pure human ideas of imagination and creativity. Separated from capital stock via 2SLS using latitude as IV. Contributes ~85% to total capital (vs. 15% from accumulated capital stock). The true source of new wealth creation.</div></div>
       </div>
 
       <div class="finding">
@@ -70,7 +70,6 @@
         <div class="sources">
           <span class="src p1">P1 &middot; &sect;1 Introduction (definitions, catalysis), Nomenclature pp. 12&ndash;13</span>
           <span class="src p2">P2 &middot; &sect;4 CDR model definitions (bold italics), pp. 6&ndash;7</span>
-          <span class="src p3">P3 &middot; &sect;3 CDR Index &mdash; Definitions, &sect;Statistical Analysis Causation, pp. 3&ndash;5, 11&ndash;12</span>
           <span class="src p4">P4 &middot; &sect;3 Structures of CDR (Endogenous/Exogenous variables), Appendix A.2 Nomenclature, pp. 6, 15</span>
         </div>
       </div>
@@ -85,7 +84,7 @@
 <script src="../assets/js/layout.js"></script>
 <script>
 const GLOSSARY = [
-  ["Capitalism", "The mechanism for collecting and assembling capital, measured by total market capitalization."],
+  ["Capitalism", "The mechanism for collecting and assembling capital, measured by market capitalization per person."],
   ["Capital stock", "The endogenous, accumulated-prior-ideas component of C — roughly 15% of C's contribution to growth."],
   ["Catalysis", "The chemistry-inspired analogy for D and R: they accelerate the C&rarr;G conversion without being consumed."],
   ["CDR index", "Composite standardized index: CDR index = CDRs (sum term) + CDRp (product/friction term) + N (natural resources term)."],

@@ -1,22 +1,4 @@
-/* ══════════════════════════════════════════════════════════════
-   CDREGM Web App — Shared model data & formulas
-   All coefficients and the 8-country table are taken verbatim from
-   web/webapp_outline.html (§4, §6, §9), sourced from P1–P4.
-   ══════════════════════════════════════════════════════════════ */
-
-/* 79-country study; the 8 rows below are the published example rows
-   reproduced in the outline (§4 Table). Full panel: P1 Tables 1–2 / P3 Table 1. */
-const CDR_COUNTRIES = [
-  { name: "Singapore",     flag: "🇸🇬", gdp: 83066, C: 0.576, D: 0.517, R: 0.960, cdr: 0.829, N: 0.000 },
-  { name: "Hong Kong",     flag: "🇭🇰", gdp: 55097, C: 0.866, D: 0.919, R: 0.927, cdr: 0.774, N: 0.000 },
-  { name: "United States", flag: "🇺🇸", gdp: 51281, C: 0.445, D: 0.913, R: 0.907, cdr: 0.572, N: 0.017 },
-  { name: "Norway",        flag: "🇳🇴", gdp: 67166, C: 0.373, D: 0.980, R: 0.973, cdr: 0.501, N: 0.172 },
-  { name: "Japan",         flag: "🇯🇵", gdp: 37519, C: 0.223, D: 0.899, R: 0.920, cdr: 0.456, N: 0.000 },
-  { name: "China",         flag: "🇨🇳", gdp: 13224, C: 0.021, D: 0.195, R: 0.460, cdr: 0.162, N: 0.018 },
-  { name: "Nigeria",       flag: "🇳🇬", gdp: 6054,  C: 0.000, D: 0.396, R: 0.247, cdr: 0.112, N: 0.023 },
-  { name: "Russia",        flag: "🇷🇺", gdp: 24449, C: 0.046, D: 0.128, R: 0.253, cdr: 0.145, N: 0.110 }
-];
-
+// Published model coefficients used in the teaching exercises.
 // Standardization bounds used in Applied Exercise 2 (§12)
 const G_MAX = 83066; // Singapore
 const G_MIN = 1112;

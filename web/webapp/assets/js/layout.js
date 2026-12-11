@@ -63,7 +63,6 @@ function renderSidebar(root, activeId) {
       <h3>Source PDFs</h3>
       <span class="pdf-tag p1">P1 &middot; Generalized 4D CDR Growth Model<br>(Ridley &amp; Llaugel, 2022)</span>
       <span class="pdf-tag p2">P2 &middot; Advances in CDR Theory<br>(Ridley &amp; Llaugel, 2018)</span>
-      <span class="pdf-tag p3">P3 &middot; A New CDR Index<br>(Ridley &amp; Khan)</span>
       <span class="pdf-tag p3">P3 &middot; Decoupling Entrepreneurship Capital<br>(Ridley &amp; Khan, 2019)</span>
       <span class="pdf-tag p4">P4 &middot; General Theory of Economics<br>(Ridley, 2018)</span>
       <span class="pdf-tag p5">P5 &middot; AI in Human Collaboration<br>Skills (Ridley, Llaugel &amp; Garcia)</span>
@@ -76,7 +75,6 @@ function renderFooter(root) {
     <h3>Source Documents</h3>
     <div class="pdf-ref p1"><strong>[P1] Ridley, A.D. &amp; Llaugel, F. (2022)</strong> &ldquo;The Generalized Four-Dimensional Scientific CDR Economic Growth Model: expected value, average, and limits to growth.&rdquo; <em>Theoretical Economics Letters</em>, 12(3), 924&ndash;943. 13 pp.</div>
     <div class="pdf-ref p2"><strong>[P2] Ridley, A.D. &amp; Llaugel, F. (2018)</strong> &ldquo;Advances in the CDR economic theory of entrepreneurship and GDP.&rdquo; <em>International Journal of Economics Business and Management Research</em>, 4(1), 96&ndash;125. 20 pp. + Appendices A&ndash;F.</div>
-    <div class="pdf-ref p3"><strong>[P3] Ridley, A.D. &amp; Khan, A.</strong> &ldquo;A New CDR Index and its Implications for Entrepreneurship and Economic Growth.&rdquo; 20 pp. + Appendix A.</div>
     <div class="pdf-ref p3"><strong>[P3] Ridley, A.D. &amp; Khan, A. (2019)</strong> &ldquo;Decoupling Entrepreneurship Capital from Capital Stock.&rdquo; <em>Bulletin of Political Economy</em>, 13(1), 77&ndash;86.</div>
     <div class="pdf-ref p4"><strong>[P4] Ridley, A.D. (2018)</strong> &ldquo;General theory of economics: CDR supply side scientific growth law unveiled.&rdquo; <em>Theoretical Economics Letters</em>, 8(15), 3637&ndash;3663. 20 pp. + Appendices A1&ndash;A3.</div>
     <div class="pdf-ref p5"><strong>[P5] Ridley, D., Llaugel, F., &amp; Garcia, C. A. (2026)</strong> &ldquo;Artificial Intelligence in Human Collaboration Skills Invocation, Recovery and Enhancement.&rdquo; <em>Theoretical Economics Letters</em>, 16(1), 249&ndash;268.</div>
