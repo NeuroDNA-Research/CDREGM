@@ -407,6 +407,18 @@ main { padding: 2.5rem 3rem; min-width: 0; }
 .table-preview th .sort-arrow { opacity: 0.5; font-size: 0.65rem; margin-left: 0.25rem; }
 .table-preview td { padding: 0.45rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted); }
 .table-preview tr:hover td { background: var(--surface2); color: var(--text); }
+/* The track fits the header and eight rows. A horizontal scrollbar, when
+   needed, occupies space outside the track. */
+.country-table-scroll {
+  --row-height: 2.5rem;
+  display: grid;
+  grid-template-rows: calc(9 * var(--row-height));
+  align-items: start;
+  overflow-y: scroll;
+}
+.country-table-scroll table { border-collapse: separate; border-spacing: 0; }
+.country-table-scroll :is(th, td) { height: var(--row-height); white-space: nowrap; }
+.country-table-scroll th { position: sticky; top: 0; z-index: 1; }
 .table-preview .high { color: #86efac; font-weight: 600; }
 .table-preview .low { color: #fca5a5; }
 .table-preview .mid { color: #fde68a; }

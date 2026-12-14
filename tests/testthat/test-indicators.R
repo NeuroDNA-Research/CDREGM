@@ -32,8 +32,20 @@ test_that("the historical series and retained workbook meet at 2016", {
   expect_equal(dom$population, 8174078)
   expect_equal(dom$capitalization, 140000000)
   expect_equal(sum(is.na(i$corruption_rank[i$year <= 2015])), 178)
-  expect_equal(sum(is.na(i$capitalization[i$year <= 2015])), 103)
+  expect_equal(sum(is.na(i$capitalization[i$year <= 2015])), 86)
   expect_equal(nrow(subset(i, iso2c == "NA")), 30)
+})
+
+test_that("2014 is the original workbook and reproduces the published model", {
+  i14 <- indicators[indicators$year == 2014L, ]
+  expect_true(all(i14$capitalization_source == "workbook"))
+  expect_false(anyNA(i14[c("gdp_pc", "capitalization", "democracy_rank",
+                           "corruption_rank", "natural_resources")]))
+  p <- cdr_build_panel(year = 2014)
+  p$g <- cdr_standardize(p$gdp_pc)
+  b <- coef(stats::lm(g ~ C_std + D_std + R_std + CDR + N_std, data = p))
+  # Published: 1.53, 0.14, 0.23, -1.21, 0.38 (two decimals)
+  expect_lt(max(abs(unname(b[-1]) - c(1.53, 0.14, 0.23, -1.21, 0.38))), 0.006)
 })
 
 test_that("standardization is per year and D/R point the right way", {

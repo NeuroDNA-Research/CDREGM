@@ -48,6 +48,12 @@ observations with the previously audited 2016-2024 panel.
 \code{\link[=cdr_build_panel]{cdr_build_panel()}} standardizes each year's cross-section.
 }
 \details{
+The 2014 rows are the exception: they hold the original 2014 CDR
+workbook inputs used in the published model, so
+\code{cdr_build_panel(year = 2014)} reproduces the published coefficients.
+Because 2013 and 2015 come from the reconstructed series, growth into
+and out of 2014 mixes sources.
+
 Historical democracy uses EIU in 2006, 2008, and 2010-2015, and V-Dem
 electoral democracy in other years. Historical corruption uses TI CPI.
 Each measure is ranked within year among available observations, with
