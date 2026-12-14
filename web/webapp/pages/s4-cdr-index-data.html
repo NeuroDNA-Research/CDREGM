@@ -41,9 +41,9 @@
           </ul>
         </div>
         <div class="content-block block-describe">
-          <h4>Historical data sources</h4>
-          <p>GDP per person is measured in constant 2021 international dollars (PPP). Market capitalization per person is in current US dollars. Population, GDP and resource rents come from the World Bank. Capitalization also uses archived series and exchange reports.</p>
-          <p>Democracy uses EIU scores in publication years and V-Dem electoral democracy elsewhere. Corruption uses Transparency International CPI. Rank 1 is best among countries with a score in that year. CPI methodology changed in 2012.</p>
+          <h4 id="srcTitle">Historical data sources</h4>
+          <p id="srcGDP">GDP per person is measured in constant 2021 international dollars (PPP). Market capitalization per person is in current US dollars. Population, GDP and resource rents come from the World Bank. Capitalization also uses archived series and exchange reports.</p>
+          <p id="srcGov">Democracy uses EIU scores in publication years and V-Dem electoral democracy elsewhere. Corruption uses Transparency International CPI. Rank 1 is best among countries with a score in that year. CPI methodology changed in 2012.</p>
         </div>
       </div>
 
@@ -53,7 +53,7 @@
         <div class="eq" style="margin-top:0.5rem;">CDRs (sum index) = 1.53&middot;C + 0.14&middot;D + 0.23&middot;R</div>
         <div class="eq">CDRp (product index) = &minus;1.21&middot;C&middot;D&middot;R</div>
         <div class="eq">N (natural resources term) = 0.38&middot;N</div>
-        <div class="eq-note">The published model interprets the negative CDRp term as democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. The calculator applies these published coefficients to the selected year’s reconstructed data.</div>
+        <div class="eq-note">The published model interprets the negative CDRp term as democratic friction &mdash; decision-making disagreement that reduces G from its theoretical maximum. All variables standardized to [0,1]. The calculator applies these published coefficients to the selected year’s <span id="dataKind">reconstructed data</span>.</div>
       </div>
 
       <label for="panelYear">Observation year</label> <select id="panelYear"></select>
@@ -129,11 +129,19 @@
 <script>
 // Published CDRs + CDRp value plus the natural-resources term.
 function fmtValue(value, digits) { return value == null ? "—" : value.toFixed(digits); }
+// 2014 shows the original workbook data used in the published model.
+const PUBLISHED_YEAR = panelYear === "2014";
 function gdpClass(gdp) { return gdp >= 30000 ? "high" : gdp >= 12000 ? "mid" : "low"; }
 
 document.addEventListener("DOMContentLoaded", () => {
   initLayout("s4");
   mountPanelYear();
+  if (PUBLISHED_YEAR) {
+    document.getElementById("srcTitle").textContent = "2014 data: the published model";
+    document.getElementById("srcGDP").textContent = "2014 uses the original CDR workbook from the published model, not the reconstructed series. GDP per person is the workbook's real PPP series, and market capitalization per person is in current US dollars. Population and resource rents are the workbook values.";
+    document.getElementById("srcGov").textContent = "Democracy and corruption are the workbook ranks among the 79 countries, with rank 1 best. These are the inputs behind the published coefficients, so other years are not directly comparable with 2014.";
+    document.getElementById("dataKind").textContent = "data, which for 2014 is the original published-model workbook";
+  }
 
   const tbody = document.querySelector("#countryTable tbody");
   CDR_COUNTRIES.forEach(c => {
@@ -203,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           scales: {
             x: { type: "linear", suggestedMin: 0, suggestedMax: 1, title: { display: true, text: "CDR index (CDRs + CDRp + N)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
-            y: { min: 0, suggestedMax: 100000, title: { display: true, text: "GDP per person (2021 international $)", color: "#94a3b8" }, ticks: { color: "#94a3b8", callback: (v) => "$" + (v / 1000) + "k" }, grid: { color: "rgba(148,163,184,0.08)" } }
+            y: { min: 0, suggestedMax: 100000, title: { display: true, text: PUBLISHED_YEAR ? "GDP per person (PPP $, 2014 workbook)" : "GDP per person (2021 international $)", color: "#94a3b8" }, ticks: { color: "#94a3b8", callback: (v) => "$" + (v / 1000) + "k" }, grid: { color: "rgba(148,163,184,0.08)" } }
           }
         }
       });
