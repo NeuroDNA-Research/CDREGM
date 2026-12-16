@@ -43,6 +43,14 @@ See `vignette("CDREGM")` for a full walkthrough.
 
 ## Citation
 
+If you use CDREGM, please cite the accompanying working paper:
+
+> Garcia, C., Llaugel, F. and Ridley, D. (2026). *CDREGM: Estimating and
+> Extending the Capitalism–Democracy–Rule-of-Law Growth Model in R*.
+> Working paper, Zenodo. <https://doi.org/10.5281/zenodo.24655473>
+
+Both the paper and the package citation are available from R:
+
 ```r
 citation("CDREGM")
 ```

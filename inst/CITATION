@@ -1,6 +1,23 @@
 year <- if (!is.null(meta$Date)) sub("-.*", "", meta$Date) else format(Sys.Date(), "%Y")
 
 bibentry(
+  bibtype     = "TechReport",
+  title       = "{CDREGM}: Estimating and Extending the Capitalism--Democracy--Rule-of-Law Growth Model in {R}",
+  author      = c(person("Cesar", "Garcia"), person("Felipe", "Llaugel"),
+                  person("Dennis", "Ridley")),
+  year        = "2026",
+  type        = "Working paper",
+  institution = "Zenodo",
+  doi         = "10.5281/zenodo.24655473",
+  textVersion = paste0(
+    "Garcia, C., Llaugel, F. and Ridley, D. (2026). ",
+    "CDREGM: Estimating and Extending the Capitalism-Democracy-Rule-of-Law ",
+    "Growth Model in R. Working paper, Zenodo. ",
+    "https://doi.org/10.5281/zenodo.24655473"
+  )
+)
+
+bibentry(
   bibtype = "Manual",
   title   = "{CDREGM}: Capitalism, Democracy and Rule of Law Economic Growth Models",
   author  = c(person("Cesar", "Garcia"), person("Felipe", "Llaugel")),
