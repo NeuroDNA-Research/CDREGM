@@ -28,7 +28,9 @@ by the fitted growth rate.  Requires \strong{ggplot2} and \strong{gganimate}.
 \donttest{
 if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("gganimate", quietly = TRUE)) {
   anim <- cdr_plot_animated()
-  gganimate::animate(anim, nframes = 40)
+  # Rendering is slow and, without the gifski package, writes PNG
+  # frames to the working directory, so only render interactively.
+  if (interactive()) gganimate::animate(anim, nframes = 40)
 }
 }
 
