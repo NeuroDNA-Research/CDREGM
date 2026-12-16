@@ -91,34 +91,3 @@ test_that("cdr_add_country warns on out-of-sample inputs", {
 test_that("cdr_add_country needs country_row for a genuinely new code", {
   expect_error(cdr_add_country("ZZ", new_rows), "country_row")
 })
-
-# ---- cdr_historical_panel / cdr_update_data --------------
-
-test_that("cdr_historical_panel reads an existing cache without fetching", {
-  d <- file.path(tempdir(), paste0("t6_", as.integer(runif(1, 1, 1e9)))); dir.create(d)
-  fake <- indicators[1:12, ]
-  saveRDS(fake, file.path(d, "cdr_historical_1990_2000.rds"))
-  hp <- cdr_historical_panel(1990, 2000, cache_dir = d)
-  expect_equal(nrow(hp), 12L)
-  expect_equal(normalizePath(attr(hp, "cache")),
-               normalizePath(file.path(d, "cdr_historical_1990_2000.rds")))
-})
-
-test_that("cdr_historical_panel downloads when asked (network)", {
-  skip_on_cran()
-  skip_if_offline()
-  d <- file.path(tempdir(), paste0("t6_", as.integer(runif(1, 1, 1e9)))); dir.create(d)
-  hp <- cdr_historical_panel(2015, 2017, codes = c("US", "DE"), cache_dir = d)
-  expect_true(all(c("iso2c", "year", "gdp_pc", "capitalization_pc",
-                    "corruption_rank") %in% names(hp)))
-  expect_true(all(hp$corruption_rank %in% c(1L, 2L, NA)))
-  expect_true(all(hp$year >= 2015 & hp$year <= 2017))
-})
-
-test_that("cdr_update_data returns both datasets (network)", {
-  skip_on_cran()
-  skip_if_offline()
-  fresh <- cdr_update_data(codes = c("US", "DE", "BR"))
-  expect_true(all(c("indicators", "countries") %in% names(fresh)))
-  expect_s3_class(fresh$indicators, "data.frame")
-})

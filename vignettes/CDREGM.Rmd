@@ -84,5 +84,5 @@ Further tools cover panel and GMM estimation (`cdr_panel()`,
 `cdr_gmm()`), quantile and Bayesian regression (`cdr_quantile()`,
 `cdr_bayes()`), spatial dependence (`cdr_spatial()`), visualization
 (`cdr_plot_3d()`, `cdr_plot_map()`), an interactive explorer
-(`cdr_explorer()`), and data maintenance (`cdr_update_data()`,
-`cdr_historical_panel()`).
+(`cdr_explorer()`), and data maintenance (`cdr_add_country()`,
+`cdr_merge_external()`).

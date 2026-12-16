@@ -17,8 +17,7 @@ Description: Tools for estimating, extending, and visualising the
     models, quantile and Bayesian regression, spatial dependence tests,
     counterfactual policy simulation, reform-path optimisation, country
     reports, and an interactive explorer. A bundled 79-country panel of
-    World Bank and V-Dem indicators supports out-of-the-box use, with
-    helpers to refresh or extend it.
+    World Bank and V-Dem indicators supports out-of-the-box use.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
@@ -28,8 +27,7 @@ Depends:
     R (>= 4.1.0)
 Imports:
     stats,
-    utils,
-    wbstats
+    utils
 Suggests:
     AER,
     broom,
@@ -48,8 +46,7 @@ Suggests:
     spatialreg,
     spdep,
     strucchange,
-    testthat (>= 3.0.0),
-    vdemdata
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 URL: https://github.com/NeuroDNA-Research/CDREGM

@@ -46,6 +46,7 @@ First release.
 
 ## Data infrastructure
 
-* `get_country_indicators()`, `cdr_update_data()`,
-  `cdr_historical_panel()`, `cdr_data_quality()`, `cdr_add_country()`,
-  `cdr_merge_external()`, `cdr_iso_lookup()`.
+* `cdr_data_quality()`, `cdr_add_country()`, `cdr_merge_external()`,
+  `cdr_iso_lookup()`.
+* The package does not download data. Updated observations are published
+  in new releases after they have been obtained and cleansed.

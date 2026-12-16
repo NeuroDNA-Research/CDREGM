@@ -8,19 +8,12 @@
 
 * "New submission".
 
-* The suggested package 'vdemdata' is not on CRAN. It is only used, behind
-  a `requireNamespace()` guard, to fetch V-Dem democracy data in
-  `get_country_indicators()`; the bundled `indicators` dataset already
-  contains that variable, so the package is fully functional without it.
-  It is distributed by the V-Dem Institute on GitHub only
-  (https://github.com/vdeminstitute/vdemdata), so no
-  `Additional_repositories` field is given.
+* The package makes no network requests; all functions work on the
+  bundled datasets.
 
-* Examples that need network access (World Bank and V-Dem APIs), launch
-  a Shiny app, or render a report are wrapped in `if (interactive())`.
-  Other examples that use optional packages are in `\donttest{}` with
-  `requireNamespace()` guards. Tests use `skip_if_offline()` /
-  `skip_on_cran()` where they touch the network.
+* Examples that launch a Shiny app or render a report are wrapped in
+  `if (interactive())`. Other examples that use optional packages are in
+  `\donttest{}` with `requireNamespace()` guards.
 
 ## Test environments
 

@@ -24,10 +24,9 @@ install.packages("CDREGM")
 remotes::install_github("NeuroDNA-Research/CDREGM")
 ```
 
-Live V-Dem democracy data (used only by `get_country_indicators()`) needs the
-optional `vdemdata` package, which is distributed on GitHub only
-(`remotes::install_github("vdeminstitute/vdemdata")`). The bundled
-`indicators` dataset already includes it.
+The package does not download data. All analyses use the bundled
+`indicators` and `countries` datasets; new observations are published in
+package releases once they have been obtained and cleansed.
 
 ## Quick start
 

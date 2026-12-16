@@ -1,4 +1,4 @@
-# Data source reference for get_country_indicators()
+# Data source reference for data-raw/fetch_indicators.R
 #
 # This script documents every indicator used by the function, shows
 # direct API calls, and notes known data-lag patterns.  It is NOT
@@ -34,7 +34,7 @@ library(wbstats)
 # CM.MKT.LCAP.GD.ZS — Market capitalisation of listed domestic companies (% of GDP)
 #   Coverage: ~120 countries | Annual | Typically 1990–present (2022)
 #   NOTE: Many low-income countries and small states have incomplete series.
-#         get_country_indicators() back-fills up to 5 years.
+#         data-raw/fetch_indicators.R back-fills up to 5 years.
 #
 # GOV_WGI_CC.EST   — Control of Corruption: Governance estimate  [WGI source 3]
 #   Coverage: 200+ countries | Annual | 1996–present (2023)
@@ -44,7 +44,7 @@ library(wbstats)
 #
 # NY.GDP.TOTL.RT.ZS — Total natural resources rents (% of GDP)
 #   Coverage: 200+ countries | Annual | Typically 1970–present (2022)
-#   NOTE: Lags 1–2 years; get_country_indicators() back-fills up to 5 years.
+#   NOTE: Lags 1–2 years; data-raw/fetch_indicators.R back-fills up to 5 years.
 #
 # SP.POP.TOTL      — Population, total
 #   Coverage: 200+ countries | Annual | Typically 1960–present (2023)
@@ -88,7 +88,7 @@ head(wb_raw)
 #   Scale: 0 (least democratic) to 1 (most democratic)
 #   Coverage: 182 countries | Annual | 1789–2023
 #
-# The get_country_indicators() function maps V-Dem's ISO 3-letter
+# The data-raw/fetch_indicators.R function maps V-Dem's ISO 3-letter
 # country_text_id to ISO 2-letter codes using the World Bank country
 # metadata (wbstats::wbcountries()).
 
@@ -118,6 +118,6 @@ head(vdem_sub)
 # natural_resources      2022                1-2 yr
 # population             2023                0-1 yr
 #
-# For indicators with 1-2 year lags, get_country_indicators() fills missing
+# For indicators with 1-2 year lags, data-raw/fetch_indicators.R fills missing
 # values with the nearest non-NA observation within the preceding 5 years
 # and records the actual observation year in a *_year companion column.
