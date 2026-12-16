@@ -20,11 +20,14 @@
 #'   join.
 #'
 #' @examples
-#' ext <- data.frame(country = c("United States", "Brazil", "Japan"),
-#'                   trade_openness = c(0.25, 0.28, 0.37))
-#' m <- cdr_merge_external(ext, name = "country", year = 2021)
-#' m[m$iso2c %in% c("US", "BR", "JP"),
-#'   c("iso2c", "country", "trade_openness")]
+#' # Matching by country name needs the countrycode package
+#' if (requireNamespace("countrycode", quietly = TRUE)) {
+#'   ext <- data.frame(country = c("United States", "Brazil", "Japan"),
+#'                     trade_openness = c(0.25, 0.28, 0.37))
+#'   m <- cdr_merge_external(ext, name = "country", year = 2021)
+#'   m[m$iso2c %in% c("US", "BR", "JP"),
+#'     c("iso2c", "country", "trade_openness")]
+#' }
 #'
 #' @export
 cdr_merge_external <- function(external, key = NULL, name = NULL,

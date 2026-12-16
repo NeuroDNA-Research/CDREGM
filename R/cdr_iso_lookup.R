@@ -14,7 +14,9 @@
 #'   `NA` for unmatched entries (a warning lists them).
 #'
 #' @examples
-#' cdr_iso_lookup(c("USA", "Deutschland", "840", "BR"))
+#' if (requireNamespace("countrycode", quietly = TRUE)) {
+#'   cdr_iso_lookup(c("USA", "Deutschland", "840", "BR"))
+#' }
 #'
 #' @export
 cdr_iso_lookup <- function(x, origin = NULL) {

@@ -24,6 +24,8 @@ ISO-2, ISO-3, UN numeric, or a country name in any language -- to
 canonical ISO 3166-1 alpha-2 codes.  Wraps the \strong{countrycode} package.
 }
 \examples{
-cdr_iso_lookup(c("USA", "Deutschland", "840", "BR"))
+if (requireNamespace("countrycode", quietly = TRUE)) {
+  cdr_iso_lookup(c("USA", "Deutschland", "840", "BR"))
+}
 
 }
