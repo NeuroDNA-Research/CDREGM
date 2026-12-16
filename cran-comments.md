@@ -25,7 +25,7 @@
 * local, no Suggests installed (`_R_CHECK_FORCE_SUGGESTS_=false`, testthat only): Status OK
 * win-builder: R-release (R 4.6.2): 1 NOTE (new submission, spelling as above)
 * win-builder: R-oldrelease (R 4.5.3): 1 NOTE (new submission, spelling as above)
-* win-builder: R-devel (pending)
+* win-builder: R-devel (2026-12-15 r91103): 1 NOTE (new submission, spelling as above)
 * R-hub: linux (R-devel), windows (R-devel), macos-arm64 (R-devel): Status OK
   (the R-hub nosuggests container failed while installing third-party
   dependencies, before checking this package; see the local no-Suggests run above)
