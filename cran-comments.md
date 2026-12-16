@@ -17,5 +17,6 @@
 
 ## Test environments
 
-* local: Ubuntu 24.04, R 4.6.2 (`--as-cran --run-donttest`): 0 errors, 0 warnings, 1 note (new submission)
-* R-hub and win-builder: pending
+* local: Ubuntu 24.04, R 4.6.2, all Suggests installed (`--as-cran --run-donttest`): 0 errors, 0 warnings, 1 note (new submission)
+* win-builder: R-devel and R-oldrelease (pending)
+* R-hub: linux (R-devel), windows, macos-arm64, nosuggests (pending)
