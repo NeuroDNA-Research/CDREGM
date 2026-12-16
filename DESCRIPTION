@@ -8,7 +8,9 @@ Authors@R: c(
   )
 Description: Tools for estimating, extending, and visualising the
     Capitalism, Democracy, and Rule of Law (CDR) economic growth model of
-    Ridley and Khan (2018) and Ridley and Llaugel (2018), in which three
+    Ridley (2020) <doi:10.1007/s13132-020-00632-6>, Ridley and Khan (2019)
+    <https://ideas.repec.org/a/awu/journl/v13y2019i1p85-94.html> and
+    Ridley and Llaugel (2022) <doi:10.4236/tel.2022.123050>, in which three
     standardised institutional variables and their interaction explain
     cross-country growth. Provides the ordinary least squares and
     two-stage least squares estimators, the composite CDR index, the
